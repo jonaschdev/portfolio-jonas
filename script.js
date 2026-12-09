@@ -663,6 +663,56 @@
       document.addEventListener('touchstart', handleOutside, { passive: true });
     }
 
+    // 2.5. Inclinação 3D na foto de perfil apenas no PC / dispositivos com mouse
+    const canUseMouseTilt =
+      !prefersReducedMotion &&
+      window.matchMedia &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (canUseMouseTilt) {
+      const tiltInner = document.querySelector('.tilted-card-inner');
+
+      if (tiltInner) {
+        let tiltRaf = null;
+        let tiltRect = null;
+        const maxDeg = 8;
+
+        tiltInner.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          tiltRect = tiltInner.getBoundingClientRect();
+          tiltInner.classList.add('is-tilting');
+        });
+
+        tiltInner.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const clientX = e.clientX;
+          const clientY = e.clientY;
+          if (tiltRaf) return;
+
+          tiltRaf = window.requestAnimationFrame(() => {
+            tiltRaf = null;
+            const rect = tiltRect || tiltInner.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const normX = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+            const normY = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+            const rotateY = (normX * 2 * maxDeg).toFixed(2);
+            const rotateX = (-normY * 2 * maxDeg).toFixed(2);
+            tiltInner.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.025, 1.025, 1.025)`;
+          });
+        });
+
+        tiltInner.addEventListener('pointerleave', () => {
+          if (tiltRaf) {
+            window.cancelAnimationFrame(tiltRaf);
+            tiltRaf = null;
+          }
+          tiltRect = null;
+          tiltInner.classList.remove('is-tilting');
+          tiltInner.style.transform = '';
+        });
+      }
+    }
+
     // 3. Faixa de ícones de tecnologias
     const logoLoopRootEl = document.getElementById('logoLoopRoot');
     if (logoLoopRootEl) {
