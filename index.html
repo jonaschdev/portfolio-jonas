@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio - Jonas</title>
+    <meta name="description" content="Jonas.port" />
+
+    <!-- Open Graph / WhatsApp / Discord / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Meu portfólio - Jonas" />
+    <meta property="og:description" content="Jonas.port" />
+    <meta property="og:site_name" content="Portfólio - Jonas" />
+    <meta property="og:image" content="/icon.png" />
+    
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Meu portfólio - Jonas" />
+    <meta name="twitter:description" content="Jonas.port" />
+    <meta name="twitter:image" content="/icon.png" />
+    
+    <!-- Cor do tema da barra de status no navegador e embed do Discord -->
+    <meta name="theme-color" content="#0284c7" />
+    
+    <!-- Favicon Exclusivo: Ulquiorra Cifer & Coding Minimalist Icon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:image" content="/icon.png" />
+    
+    <!-- Fontes Profissionais: Inter (Discord / ReactBits), JetBrains Mono (Código) e Plus Jakarta Sans (Interface) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Folha de Estilos em CSS Puro (Caminho relativo para funcionar offline e no ZIP) -->
+    <link rel="stylesheet" href="./src/style.css">
+
+    <!-- Script Inline para persistência imediata de tema -->
+    <script>
+      (function() {
+        try {
+          var savedTheme = localStorage.getItem('theme') || 'dark';
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+
+    <!-- =========================================================================
+         BARRA DE NAVEGAÇÃO SUPERIOR (CABEÇALHO)
+         ========================================================================= -->
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          
+          <!-- LOGOTIPO / NOME DA PÁGINA -->
+          <a href="#inicio" class="brand-link" title="Jonas · Dev & Ciência da Computação">
+            <span>Jonas<span class="brand-dot">.port</span></span>
+          </a>
+
+          <!-- LINKS DE NAVEGAÇÃO (DESKTOP) -->
+          <nav class="main-nav" aria-label="Navegação Principal">
+            <a href="#inicio" class="nav-link">Início</a>
+            <a href="#tecnologias" class="nav-link">Tecnologias</a>
+            <a href="#projetos" class="nav-link">Projetos</a>
+            <a href="#contato" class="nav-link">Contato</a>
+          </nav>
+
+          <!-- AÇÕES DO CABEÇALHO -->
+          <div class="header-actions">
+            <!-- BOTÃO ALTERNAR TEMA (CLARO / ESCURO) -->
+            <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+              <!-- Ícone de Sol (ativo no modo escuro para mudar para claro) -->
+              <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <!-- Ícone de Lua (ativo no modo claro para mudar para escuro) -->
+              <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+              </svg>
+            </button>
+
+            <!-- BOTÃO DE AÇÃO DIRETA (DESKTOP) -->
+            <button type="button" id="headerTalkBtn" class="nav-link btn-header-talk" title="Ir para a seção de contato">
+              <span>Falar Comigo</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL DO SITE -->
+    <main>
+
+      <!-- =========================================================================
+           1. SEÇÃO HERO / APRESENTAÇÃO INICIAL (LAYOUT MODERNO COM FOTO À DIREITA)
+           ========================================================================= -->
+      <section id="inicio" class="hero-section">
+        <div class="container">
+          
+          <div class="hero-content-grid">
+            <!-- COLUNA DA ESQUERDA: APRESENTAÇÃO / TEXTO -->
+            <div class="hero-text-col reveal reveal-left">
+              <h1 class="hero-title">
+                <span id="typewriterText" class="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true">_</span>
+              </h1>
+              <p class="hero-bio">
+                Estudante de <strong>Ciência da Computação</strong>. Estou focado na criação de interfaces modernas, limpas e responsivas com <strong>HTML, CSS e JavaScript</strong>, além de estudos práticos em <strong>Python</strong> para desenvolvimento back-end, e desenvolvendo habilidades em <strong>React Native</strong>.
+              </p>
+            </div>
+
+            <!-- COLUNA DA DIREITA: FOTO DE PERFIL & BADGE DE DISPONIBILIDADE -->
+            <div class="hero-avatar-col reveal reveal-right">
+              <div class="hero-avatar-tilted-wrapper holographic-card-container">
+                <figure class="tilted-card-figure" style="height: 360px; width: 100%;">
+                  <div class="tilted-card-inner" style="width: 300px; height: 340px;">
+                    <img src="./perfil.jpg" alt="Jonas" class="tilted-card-img" decoding="async" />
+                    <div class="tilted-card-overlay">
+                      <div class="badge-overlay-container">
+                        <div class="badge-footer badge-footer-clean">
+                          <span class="badge-name">
+                            Jonas <span class="badge-name-secondary">• Ulquiorra Cifer</span>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </figure>
+              </div>
+              <div class="status-badge-wrapper">
+                <div id="openToWorkContainer" class="otw-container">
+                  <div class="otw-pill-morph">
+                    <div class="otw-label-wrapper otw-fade-in">
+                      <span class="otw-pulse-dot"></span>
+                      <span class="otw-text">Open to Work</span>
+                    </div>
+                    <div class="otw-socials-wrapper otw-fade-in">
+                      <a
+                        href="mailto:jonascontatotrabalho@gmail.com"
+                        class="otw-icon-btn otw-email"
+                        title="Enviar e-mail para Jonas"
+                        aria-label="Enviar E-mail"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                        </svg>
+                        <span>E-mail</span>
+                      </a>
+                      <a
+                        href="https://github.com/jonaschdev"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="otw-icon-btn otw-github"
+                        title="GitHub de Jonas"
+                        aria-label="GitHub"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                          <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                        </svg>
+                        <span>GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- =========================================================================
+           FAIXA DE LOOP CONTÍNUO DE LOGOS & LINGUAGENS (<LogoLoop /> - REACT BITS)
+           ========================================================================= -->
+      <section class="logo-loop-container-section" aria-label="Tecnologias em Destaque">
+        <div id="logoLoopRoot"></div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- =========================================================================
+           2. SEÇÃO LINGUAGENS E TECNOLOGIAS (DEPTH CAROUSEL 3D - REACT BITS)
+           ========================================================================= -->
+      <section id="tecnologias" class="section-wrapper tech-section-depth">
+        <div class="container">
+          
+          <div class="section-header-centered reveal reveal-up">
+            <h2 class="section-title">Linguagens e Tecnologias</h2>
+            <p class="section-desc">Tecnologias, integração com Inteligência Artificial e ferramentas que estudo.</p>
+          </div>
+
+          <!-- COMPONENTE DEPTH CAROUSEL 3D (REACT BITS) -->
+          <div class="depth-carousel-wrapper reveal reveal-up">
+            <div
+              id="techDepthCarousel"
+              class="depth-carousel"
+              style="--dc-perspective: 1400px;"
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="Carrossel 3D de Tecnologias"
+              tabindex="0"
+            >
+              <div class="depth-carousel__stage" id="depthStage">
+                
+                <!-- 1. INTELIGÊNCIA ARTIFICIAL (IA INTEGRADA & AI-ASSISTED DEV) -->
+                <div class="depth-carousel__card tech-card-ai border-glow-card sweep-active" data-index="0" data-glow-colors="#c084fc,#f472b6,#38bdf8" aria-label="1 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-ai">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                        <path d="M5 3v4"></path>
+                        <path d="M7 5H3"></path>
+                        <path d="M19 17v4"></path>
+                        <path d="M21 19h-4"></path>
+                      </svg>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-ai">IA &amp; Inovação</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">Inteligência Artificial</h3>
+                  <p class="tech-card-desc"><strong>Integração &amp; Dev</strong> — Integrando recursos de IA em aplicações modernas e utilizando Inteligência Artificial para acelerar o desenvolvimento, automação e arquitetura de código.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-ai">Em Evolução</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+                <!-- 2. HTML5 -->
+                <div class="depth-carousel__card tech-card-html border-glow-card sweep-active" data-index="1" data-glow-colors="#f97316,#ea580c,#facc15" aria-label="2 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-html">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="16 18 22 12 16 6"></polyline>
+                        <polyline points="8 6 2 12 8 18"></polyline>
+                      </svg>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-frontend">Front-End</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">HTML5</h3>
+                  <p class="tech-card-desc"><strong>Nível Pleno</strong> — Domínio na estruturação semântica, acessibilidade e boas práticas para web moderna.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-pleno">Pleno</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+                <!-- 3. CSS3 -->
+                <div class="depth-carousel__card tech-card-css border-glow-card sweep-active" data-index="2" data-glow-colors="#38bdf8,#0284c7,#60a5fa" aria-label="3 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-css">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5"></path>
+                        <path d="M2 12l10 5 10-5"></path>
+                      </svg>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-frontend">Front-End</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">CSS3</h3>
+                  <p class="tech-card-desc"><strong>Nível Pleno</strong> — Layouts responsivos, Flexbox, CSS Grid, sistemas de temas e animações.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-pleno">Pleno</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+                <!-- 4. JAVASCRIPT (ES6+) -->
+                <div class="depth-carousel__card tech-card-js border-glow-card sweep-active" data-index="3" data-glow-colors="#facc15,#eab308,#f59e0b" aria-label="4 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-js">
+                      <span class="js-modern-txt">JS</span>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-js">Lógica Web</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">JavaScript</h3>
+                  <p class="tech-card-desc"><strong>Nível Básico</strong> — Manipulação dinâmica do DOM, funções assíncronas, escuta de eventos e consumo de APIs.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-basico">Básico</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+                <!-- 5. REACT NATIVE -->
+                <div class="depth-carousel__card tech-card-react border-glow-card sweep-active" data-index="4" data-glow-colors="#38bdf8,#06b6d4,#67e8f9" aria-label="5 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-react">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(90 12 12)"></ellipse>
+                        <ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(150 12 12)"></ellipse>
+                        <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+                      </svg>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-mobile">Mobile</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">React Native</h3>
+                  <p class="tech-card-desc"><strong>Aprendendo</strong> — Desenvolvimento de interfaces móveis para Android.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-aprendendo">Aprendendo</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+                <!-- 6. PYTHON -->
+                <div class="depth-carousel__card tech-card-python border-glow-card sweep-active" data-index="5" data-glow-colors="#3b82f6,#eab308,#60a5fa" aria-label="6 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-python">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2c-3.5 0-5 1.5-5 3.5v2.5h5v1H5c-2 0-3.5 1.5-3.5 5s1.5 5 3.5 5h2v-2.5c0-2 1.5-3.5 3.5-3.5h5v-1h-7v-6h4c2 0 3.5-1.5 3.5-3.5S14 2 12 2z"></path>
+                        <path d="M12 22c3.5 0 5-1.5 5-3.5v-2.5h-5v-1h7c2 0 3.5-1.5 3.5-5s-1.5-5-3.5-5h-2v2.5c0 2-1.5 3.5-3.5 3.5h-5v1h7v6h-4c-2 0-3.5 1.5-3.5 3.5S10 22 12 22z"></path>
+                      </svg>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-backend">Scripts &amp; Lógica</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">Python</h3>
+                  <p class="tech-card-desc"><strong>Aprendendo</strong> — Lógica de programação, automação de tarefas, manipulação de dados e scripts.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-aprendendo">Aprendendo</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+                <!-- 7. GIT & GITHUB -->
+                <div class="depth-carousel__card tech-card-git border-glow-card sweep-active" data-index="6" data-glow-colors="#f43f5e,#ec4899,#fb7185" aria-label="7 de 7">
+                  <span class="edge-light"></span>
+                  <div class="tech-card-header">
+                    <div class="tech-card-icon-wrap icon-git">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="6" y1="3" x2="6" y2="15"></line>
+                        <circle cx="18" cy="6" r="3"></circle>
+                        <circle cx="6" cy="18" r="3"></circle>
+                        <path d="M18 9a9 9 0 0 1-9 9"></path>
+                      </svg>
+                    </div>
+                    <div class="tech-card-tags">
+                      <span class="tech-tag tag-tools">Versionamento</span>
+                    </div>
+                  </div>
+                  <h3 class="tech-card-title">Git &amp; GitHub</h3>
+                  <p class="tech-card-desc"><strong>Nível Pleno</strong> — Controle de versão distribuído, criação de branches, histórico de commits e repositórios.</p>
+                  <div class="tech-card-footer">
+                    <span class="tech-highlight-pill pill-pleno">Nível Pleno</span>
+                  </div>
+                  <span class="depth-carousel__tint"></span>
+                </div>
+
+              </div>
+
+              <!-- CONTROLES: SETAS DE NAVEGAÇÃO -->
+              <button
+                type="button"
+                id="depthPrevBtn"
+                class="depth-carousel__arrow depth-carousel__arrow--prev"
+                aria-label="Tecnologia anterior"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path
+                    d="M15 5l-7 7 7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="depthNextBtn"
+                class="depth-carousel__arrow depth-carousel__arrow--next"
+                aria-label="Próxima tecnologia"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                  <path
+                    d="M9 5l7 7-7 7"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <!-- INDICADORES (DOTS) -->
+              <div class="depth-carousel__dots" id="depthDots" role="tablist" aria-label="Tecnologias">
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- =========================================================================
+           3. SEÇÃO MEUS PROJETOS
+           ========================================================================= -->
+      <section id="projetos" class="section-wrapper">
+        <div class="container">
+          <div class="section-header-centered reveal reveal-up">
+            <h2 class="section-title">Projetos</h2>
+            <p class="section-desc">
+              Aplicações que desenvolvi unindo prática, interface limpa e foco em experiência de uso.
+            </p>
+          </div>
+
+          <div class="projects-showcase reveal reveal-up">
+            <article class="project-card">
+              <div class="project-card-media">
+                <img
+                  src="./assets/aistudio/image_73f9ac2f.png"
+                  alt="Tela principal do aplicativo Pomo-Chan no modo escuro"
+                  class="project-card-img project-card-img--dark"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src="./assets/aistudio/image_bc6916cf.png"
+                  alt="Tela principal do aplicativo Pomo-Chan no modo claro"
+                  class="project-card-img project-card-img--light"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+
+              <div class="project-card-body">
+                <div class="project-card-tags">
+                  <span class="project-tech-tag">Electron</span>
+                  <span class="project-tech-tag">React</span>
+                  <span class="project-tech-tag">JavaScript</span>
+                  <span class="project-tech-tag">Vite</span>
+                  <span class="project-tech-tag">pdf.js</span>
+                </div>
+
+                <div class="project-card-heading">
+                  <h3 class="project-card-title">Pomo-Chan</h3>
+                  <p class="project-card-subtitle">Aplicativo Pomodoro para estudantes • Desktop Windows (.exe)</p>
+                </div>
+
+                <p class="project-card-desc">
+                  Aplicativo desktop de produtividade feito para estudantes em JavaScript (JSX), React e Electron, com compilação via electron-vite e instalador Windows gerado com electron-builder. Reúne timer configurável, metas de sprints, leitor de PDFs integrado (pdf.js), sistema de sequência e moedas, mascote interativo, alarmes sonoros, bandeja do sistema, notificações e temas claro e escuro.
+                </p>
+
+                <div class="project-card-footer">
+                  <span class="project-claude-pill">Desenvolvido com auxílio do Claude</span>
+                  <a
+                    href="https://github.com/jonaschdev/pomo-chan"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary btn-projects-github"
+                    aria-label="Ver projeto Pomo-Chan no GitHub"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                    <span>Ver projeto no GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <div class="section-divider" aria-hidden="true"></div>
+
+      <!-- =========================================================================
+           4. SEÇÃO CONTATO (CONTAINERS DIVIDIDOS: E-MAIL À ESQUERDA, CANAIS À DIREITA)
+           ========================================================================= -->
+      <section id="contato" class="section-wrapper contact-section">
+        <div class="container">
+          
+          <div class="section-header-centered reveal reveal-up">
+            <h2 class="section-title">Entre em Contato</h2>
+            <p class="section-desc">Estou aberto a oportunidades profissionais, vagas júnior, estágio ou projetos freelance.</p>
+          </div>
+
+          <!-- GRID COM 2 CONTAINERS SEPARADOS: E-MAIL E DISCORD -->
+          <div class="contact-split-grid reveal reveal-up">
+            
+            <!-- CONTAINER 1 (ESQUERDA): CONTATO DIRETO POR E-MAIL -->
+            <div class="contact-card contact-card-email">
+              <div class="contact-card-top-content">
+                <div class="contact-card-badge">Meios de Contato</div>
+                
+                <div class="email-display-box">
+                  <div class="email-display-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </div>
+                  <div class="email-display-details">
+                    <span class="email-display-label">Meu E-mail</span>
+                    <span class="email-address">jonascontatotrabalho@gmail.com</span>
+                  </div>
+                  <button
+                    type="button"
+                    class="nav-link copy-email-btn js-copy-email"
+                    data-email="jonascontatotrabalho@gmail.com"
+                    title="Copiar e-mail"
+                    aria-label="Copiar e-mail"
+                  >
+                    <svg class="copy-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <p class="email-card-hint">
+                  Prefere conversar por e-mail? Copie meu endereço acima ou envie uma mensagem diretamente clicando abaixo.
+                </p>
+              </div>
+
+              <div class="contact-card-bottom-content">
+                <a
+                  href="mailto:jonascontatotrabalho@gmail.com"
+                  class="btn btn-primary btn-contact-email"
+                  title="Abrir cliente de e-mail"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                  <span>Enviar E-mail</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- CONTAINER 2 (DIREITA): PERFIL DO DISCORD AO VIVO -->
+            <div id="discordProfileRoot"></div>
+
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- =========================================================================
+         RODAPÉ (FOOTER)
+         ========================================================================= -->
+    <footer class="site-footer"></footer>
+
+    <!-- DOCK DE NAVEGAÇÃO MOBILE -->
+    <div id="mobileDockRoot"></div>
+
+    <!-- AVISO TOAST FLUTUANTE -->
+    <div id="toastNotice" class="toast-notice" role="status" aria-live="polite">
+      E-mail copiado!
+    </div>
+
+    <!-- Script JavaScript Modular -->
+    <script type="module" src="./src/script.js"></script>
+  </body>
+</html>

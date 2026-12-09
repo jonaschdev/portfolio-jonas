@@ -1,0 +1,180 @@
+/* =========================================================================
+   OPEN TO WORK BUTTON (LEVE GLOBALMENTE - SEM BACKDROP-FILTER NEM PULSE INFINITO)
+   ========================================================================= */
+
+.otw-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 30;
+  user-select: none;
+  margin-top: 2px;
+}
+
+.otw-pill-morph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 210px;
+  height: 42px;
+  box-sizing: border-box;
+  padding: 3px 5px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.84);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  overflow: hidden;
+}
+
+[data-theme="light"] .otw-pill-morph {
+  color: #334155;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  font-weight: 600;
+}
+
+.otw-container:hover .otw-pill-morph {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+[data-theme="light"] .otw-container:hover .otw-pill-morph {
+  color: #0284c7;
+  background: #ffffff;
+  border-color: rgba(2, 132, 199, 0.3);
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.12);
+}
+
+.otw-pill-morph:active {
+  transform: scale(0.97);
+}
+
+.otw-fade-in {
+  animation: otwFadeIn 0.16s ease-out;
+}
+
+@keyframes otwFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* STATE 1: OPEN TO WORK LABEL */
+.otw-label-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.otw-container.is-open .otw-label-wrapper {
+  display: none;
+}
+
+.otw-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  flex-shrink: 0;
+}
+
+[data-theme="light"] .otw-pulse-dot {
+  background: #16a34a;
+}
+
+.otw-text {
+  font-family: var(--fonte-padrao, sans-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+[data-theme="light"] .otw-text {
+  color: #0f172a;
+}
+
+/* STATE 2: SOCIAL ICON BUTTONS */
+.otw-socials-wrapper {
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.otw-container.is-open .otw-socials-wrapper {
+  display: flex;
+}
+
+.otw-icon-btn {
+  flex: 1;
+  height: 34px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--fonte-padrao, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #ffffff !important;
+  text-decoration: none;
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 10px;
+  transition: opacity 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.otw-icon-btn:hover {
+  opacity: 0.92;
+}
+
+.otw-icon-btn:active {
+  transform: scale(0.97);
+}
+
+/* EMAIL BUTTON */
+.otw-email {
+  background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.otw-email:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* GITHUB BUTTON */
+.otw-github {
+  background: linear-gradient(135deg, #24292e 0%, #0f1419 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.otw-github:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otw-fade-in {
+    animation: none;
+  }
+}
