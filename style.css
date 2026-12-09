@@ -63,18 +63,16 @@
   --texto-muted: #64748b;
   
   --borda-padrao: rgba(15, 23, 42, 0.08);
-  --borda-hover: rgba(2, 132, 199, 0.45);
+  --borda-hover: rgba(16, 185, 129, 0.45);
   
-  --azul-claro: #0284c7;
-  --azul-medio: #0369a1;
-  --azul-escuro: #075985;
-  --azul-profundo: #1d4ed8;
-  --azul-glow: rgba(2, 132, 199, 0.12);
+  --azul-claro: #059669;
+  --azul-medio: #047857;
+  --azul-glow: rgba(5, 150, 105, 0.16);
 
-  --header-bg: rgba(255, 255, 255, 0.88);
+  --header-bg: rgba(255, 255, 255, 0.94);
   --glow-opacity: 0.22;
   --tech-badge-bg: #ffffff;
-  --tech-block-bg: #f8fafc;
+  --tech-block-bg: #ffffff;
   --tech-block-border: rgba(15, 23, 42, 0.08);
 
   /* Pontos de fundo estáticos estilo estrelas (Modo Claro) */
@@ -418,42 +416,51 @@ section,
    Baseado fielmente na referência visual com vidro fosco (Frosted Glass) e botão branco
    ========================================================================= */
 .site-header {
-  position: sticky;
-  top: 14px;
+  position: fixed;
+  top: 0;
+  left: 0;
   z-index: 1000;
   width: 100%;
-  display: flex;
-  justify-content: center;
-  padding: 0 16px;
-  pointer-events: none;
+  display: block;
+  padding: 0;
+  pointer-events: auto;
   contain: layout style;
+  background: rgba(3, 3, 3, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme="light"] .site-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .site-header .container {
-  max-width: 1120px;
+  max-width: 1260px;
   width: 100%;
-  padding: 0;
-  pointer-events: auto;
+  padding: 0 24px;
+  margin: 0 auto;
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
-  padding: 0 10px 0 20px;
-  gap: 16px;
-  background: rgba(13, 17, 26, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 9999px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32);
-  transition: background 0.2s ease, border-color 0.2s ease;
+  height: 70px;
+  padding: 0;
+  gap: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 [data-theme="light"] .header-inner {
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .brand-link {
@@ -490,16 +497,16 @@ section,
 }
 
 [data-theme="light"] .brand-badge {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.75) 100%);
-  border-color: rgba(2, 132, 199, 0.3);
-  color: #0284c7;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(209, 250, 229, 0.75) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+  color: #059669;
   box-shadow: inset 0 1.5px 0 #ffffff, 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
 .brand-link:hover .brand-badge {
   transform: translateY(-2px) scale(1.06);
-  border-color: rgba(56, 189, 248, 0.65);
-  box-shadow: inset 0 1.5px 0 #ffffff, 0 0 18px rgba(56, 189, 248, 0.45);
+  border-color: rgba(16, 185, 129, 0.65);
+  box-shadow: inset 0 1.5px 0 #ffffff, 0 0 18px rgba(16, 185, 129, 0.45);
 }
 
 .brand-dot {
@@ -517,73 +524,122 @@ section,
 
 /* =========================================================================
    BOTÕES DE NAVEGAÇÃO DESKTOP EM LIQUID GLASS iOS
-   Translucidez física, reflexo de menisco líquido e iluminação cáustica
    ========================================================================= */
 .nav-link {
   position: relative;
   text-decoration: none;
   font-family: var(--fonte-padrao);
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--texto-secundario);
   font-size: 0.94rem;
   font-weight: 500;
-  padding: 8px 18px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
-              background 0.22s ease,
-              border-color 0.22s ease,
-              color 0.22s ease,
-              box-shadow 0.22s ease;
+  padding: 8px 4px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: color 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
   letter-spacing: -0.01em;
-  overflow: hidden;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--azul-claro);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-link:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+  color: var(--texto-principal);
+  background: transparent;
+  border: none;
+  transform: none;
+  box-shadow: none;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
 [data-theme="light"] .nav-link {
-  color: #334155;
-  background: rgba(15, 23, 42, 0.04);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  font-weight: 600;
+  color: var(--texto-secundario);
+  background: transparent;
+  border: none;
+  font-weight: 500;
+}
+
+[data-theme="light"] .nav-link::after {
+  background-color: var(--azul-claro);
 }
 
 [data-theme="light"] .nav-link:hover {
-  color: #0284c7;
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.3);
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.12);
-  transform: translateY(-1px);
+  color: var(--texto-principal);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  transform: none;
 }
 
 .nav-link:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 /* Link Ativo (Seção atual em foco no desktop) */
 .nav-link.active {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 4px 12px rgba(0, 0, 0, 0.25);
+  color: var(--texto-principal);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 [data-theme="light"] .nav-link.active {
-  color: #ffffff;
+  color: var(--texto-principal);
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Botão Falar Comigo em Azul */
+#headerTalkBtn.nav-link {
+  background: var(--azul-claro);
+  color: #ffffff !important;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+#headerTalkBtn.nav-link::after {
+  display: none !important;
+}
+
+#headerTalkBtn.nav-link:hover {
+  background: var(--azul-medio);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+}
+
+[data-theme="light"] #headerTalkBtn.nav-link {
   background: #0284c7;
-  border-color: #0284c7;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+}
+
+[data-theme="light"] #headerTalkBtn.nav-link:hover {
+  background: #0369a1;
+  color: #ffffff !important;
 }
 
 /* =========================================================================
@@ -886,61 +942,7 @@ section,
     0 8px 20px rgba(15, 23, 42, 0.25);
 }
 
-/* =========================================================================
-   EFEITO GLARE HOVER (REACT BITS) NOS BOTÕES DE NAVEGAÇÃO DESKTOP
-   Reflexo de luz suave varrendo os botões de navegação ao passar o cursor
-   ========================================================================= */
-@media (min-width: 1024px) {
-  .nav-link,
-  .btn-header,
-  .theme-toggle-btn {
-    --gh-angle: -40deg;
-    --gh-duration: 650ms;
-    --gh-size: 260%;
-    --gh-rgba: rgba(255, 255, 255, 0.45);
-    position: relative;
-    overflow: hidden;
-  }
 
-  .nav-link::before,
-  .btn-header::before,
-  .theme-toggle-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: linear-gradient(
-      var(--gh-angle),
-      hsla(0, 0%, 0%, 0) 58%,
-      var(--gh-rgba) 70%,
-      hsla(0, 0%, 0%, 0) 82%
-    );
-    transition: var(--gh-duration) ease;
-    background-size:
-      var(--gh-size) var(--gh-size),
-      100% 100%;
-    background-repeat: no-repeat;
-    background-position:
-      -120% -120%,
-      0 0;
-    pointer-events: none;
-    z-index: 5;
-  }
-
-  .nav-link:hover::before,
-  .btn-header:hover::before,
-  .theme-toggle-btn:hover::before {
-    background-position:
-      120% 120%,
-      0 0;
-  }
-
-  [data-theme="light"] .nav-link,
-  [data-theme="light"] .btn-header,
-  [data-theme="light"] .theme-toggle-btn {
-    --gh-rgba: rgba(255, 255, 255, 0.65);
-  }
-}
 
 /* =========================================================================
    DOCK DE NAVEGAÇÃO MOBILE (REACT BITS DOCK)
@@ -1075,88 +1077,34 @@ section,
   width: 100%;
 }
 
-/* Moldura Quadrada Arredondada com Brilho Cyber e Efeito GlareHover (React Bits) */
 .avatar-glow-frame {
-  --gh-angle: -35deg;
-  --gh-duration: 650ms;
-  --gh-size: 260%;
-  --gh-rgba: rgba(255, 255, 255, 0.45);
-  
   position: relative;
   border-radius: 28px;
   padding: 5px;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.5) 0%, rgba(2, 132, 199, 0.28) 50%, rgba(56, 189, 248, 0.5) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  background: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.2s ease, border-color 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 [data-theme="light"] .avatar-glow-frame {
-  --gh-rgba: rgba(255, 255, 255, 0.65);
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.4) 0%, rgba(2, 132, 199, 0.2) 50%, rgba(14, 165, 233, 0.4) 100%);
-  border-color: rgba(14, 165, 233, 0.45);
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
-}
-
-/* Camada de Brilho Dinâmico GlareHover (React Bits Component CSS) */
-.glare-hover::before,
-.avatar-glare-sheen {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-    var(--gh-angle, -35deg),
-    hsla(0, 0%, 0%, 0) 55%,
-    var(--gh-rgba, rgba(255, 255, 255, 0.45)) 66%,
-    hsla(0, 0%, 0%, 0) 78%
-  );
-  transition: var(--gh-duration, 650ms) ease;
-  background-size:
-    var(--gh-size, 260%) var(--gh-size, 260%),
-    100% 100%;
-  background-repeat: no-repeat;
-  background-position:
-    -100% -100%,
-    0 0;
-  pointer-events: none;
-  z-index: 3;
-}
-
-.avatar-glow-frame:hover::before,
-.avatar-glow-frame:hover .avatar-glare-sheen {
-  background-position:
-    100% 100%,
-    0 0;
-}
-
-/* Transição de Cor Gradual (Cross-fade Azul -> Esmeralda/Cyan) */
-.avatar-glow-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(135deg, #10b981 0%, #047857 50%, #059669 100%);
-  border: 1px solid rgba(5, 150, 105, 0.65);
-  opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity 0.45s ease;
-}
-
-.avatar-glow-frame:hover::after {
-  opacity: 0.85;
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
 }
 
 .avatar-glow-frame:hover {
-  border-color: rgba(5, 150, 105, 0.65);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 36px rgba(16, 185, 129, 0.45);
+  transform: translateY(-4px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="light"] .avatar-glow-frame:hover {
-  box-shadow: 0 16px 40px rgba(5, 150, 105, 0.25), 0 0 28px rgba(16, 185, 129, 0.35);
+  transform: translateY(-4px);
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
 }
 
 /* Foto de Perfil Quadrada com Cantos Arredondados */
@@ -3189,10 +3137,10 @@ section,
 }
 
 .discord-copy-btn:hover {
-  background: #5865F2 !important;
-  border-color: #5865F2 !important;
+  background: #10b981 !important;
+  border-color: #059669 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 18px rgba(88, 101, 242, 0.4) !important;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.4) !important;
   transform: translateY(-1px);
 }
 
@@ -3202,10 +3150,10 @@ section,
 }
 
 [data-theme="light"] .discord-copy-btn:hover {
-  background: #5865F2 !important;
-  border-color: #5865F2 !important;
+  background: #059669 !important;
+  border-color: #047857 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 18px rgba(88, 101, 242, 0.35) !important;
+  box-shadow: 0 4px 18px rgba(5, 150, 105, 0.35) !important;
   transform: translateY(-1px);
 }
 
@@ -3227,10 +3175,10 @@ section,
 }
 
 .copy-email-btn:hover {
-  background: #0284c7 !important;
-  border-color: #38bdf8 !important;
+  background: #10b981 !important;
+  border-color: #059669 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35) !important;
   transform: translateY(-1px);
 }
 
@@ -3239,10 +3187,10 @@ section,
 }
 
 [data-theme="light"] .copy-email-btn:hover {
-  background: #0284c7 !important;
-  border-color: #0284c7 !important;
+  background: #059669 !important;
+  border-color: #047857 !important;
   color: #ffffff !important;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.28) !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28) !important;
   transform: translateY(-1px);
 }
 
