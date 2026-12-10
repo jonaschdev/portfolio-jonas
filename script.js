@@ -251,13 +251,13 @@
     widget.appendChild(activityBox);
 
     const actionsRow = createEl('div', 'discord-actions-row');
-    const copyBtn = createEl('button', 'nav-link discord-copy-btn');
+    const copyBtn = createEl('button', 'discord-copy-btn');
     copyBtn.type = 'button';
     copyBtn.title = 'Copiar nome de usuário do Discord';
     const copyBtnText = createEl('span', '', 'Copiar Discord');
 
     function updateCopyBtn(copied) {
-      copyBtn.className = `nav-link discord-copy-btn${copied ? ' copied' : ''}`;
+      copyBtn.className = `discord-copy-btn${copied ? ' copied' : ''}`;
       copyBtn.replaceChildren(buildCopySvg(copied), copyBtnText);
       copyBtnText.textContent = copied ? 'Tag Copiada!' : 'Copiar Discord';
     }
