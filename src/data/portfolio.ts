@@ -29,6 +29,9 @@ export interface ProjectItem {
   repoUrl: string;
 }
 
+const withBase = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 export const PROFILE = {
   name: 'Jonas Chaves',
   brand: 'jonas.dev',
@@ -41,12 +44,12 @@ export const PROFILE = {
     /** ID numérico do Discord (necessário para status e atividade ao vivo via api.lanyard.rest). */
     userId: '1203410675674914896',
   },
-  avatarUrl: '/assets/aistudio/download_a96edb43.jpg',
+  avatarUrl: withBase('conteudos/perfil.jpg'),
   avatarAlt: 'Foto de perfil de Jonas Chaves',
-  resumeUrl: '/assets/aistudio/Curr_culo_Jonas_Chaves__1__f9ef3397.pdf',
+  resumeUrl: withBase('conteudos/curriculo-jonas-chaves.pdf'),
   resumeFilename: 'Curriculo_Jonas_Chaves.pdf',
   headlineTop: 'Desenvolvedor',
-  headlineAccent: 'Full Stack Júnior.',
+  headlineAccent: 'Full Stack Júnior',
   subtitle:
     'Olá, sou o Jonas — estudante de Ciência da Computação, com base em front-end e estudos em JavaScript, Java, SQL e controle de versão.',
 } as const;
@@ -85,8 +88,8 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Electron', 'JavaScript'],
     type: 'screenshot',
     screenshots: {
-      dark: '/assets/aistudio/Captura_de_tela_2026-12-08_195814_73f9ac2f.png',
-      light: '/assets/aistudio/Captura_de_tela_2026-12-08_200254_bc6916cf.png',
+      dark: withBase('conteudos/pomo-chan-escuro.png'),
+      light: withBase('conteudos/pomo-chan-claro.png'),
     },
     repoUrl: 'https://github.com/jonaschdev',
   },
