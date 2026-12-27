@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {PROFILE} from '../data/portfolio';
+import {AnimatedContent} from './AnimatedContent';
 import {ArrowUpRightIcon, CheckIcon, CopyIcon, DownloadIcon} from './Icons';
 
 type DiscordStatus = 'online' | 'idle' | 'dnd' | 'offline';
@@ -347,16 +348,26 @@ export function ContactSection() {
       id="contato"
       className="mx-auto max-w-5xl scroll-mt-20 px-5 pb-20 pt-20 sm:px-6 sm:pb-24 sm:pt-24"
     >
-      <div className="mb-8">
+      <AnimatedContent
+        distance={16}
+        duration={0.42}
+        stagger={0.05}
+        className="mb-8"
+      >
         <p className="text-xs font-medium tracking-[0.14em] text-[var(--subtle)] uppercase">
           Contato
         </p>
         <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">
           Vamos conversar?
         </h2>
-      </div>
+      </AnimatedContent>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+      <AnimatedContent
+        distance={20}
+        duration={0.48}
+        stagger={0.07}
+        className="grid grid-cols-1 gap-6 md:grid-cols-2"
+      >
         <div className="flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7">
           <div>
             <p className="text-xs font-medium tracking-[0.12em] text-[var(--subtle)] uppercase">
@@ -364,7 +375,7 @@ export function ContactSection() {
             </p>
             <a
               href={`mailto:${PROFILE.email}`}
-              className="mt-3 block break-all text-xl font-semibold tracking-tight text-[var(--fg)] transition-colors duration-150 hover:text-[var(--accent)] sm:text-[22px]"
+              className="font-display mt-3 block break-all text-xl font-bold tracking-tight text-[var(--fg)] transition-colors duration-150 hover:text-[var(--accent)] sm:text-[22px]"
             >
               {PROFILE.email}
             </a>
@@ -372,9 +383,21 @@ export function ContactSection() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex min-h-10 items-center justify-center whitespace-nowrap rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--accent-hover)]"
+                className="group relative inline-flex min-h-10 items-center justify-center overflow-hidden whitespace-nowrap rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-white transition-colors duration-200 hover:bg-[var(--accent-hover)]"
               >
-                Enviar e-mail
+                <span className="inline-flex items-center gap-2 transition-[translate] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-3">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-white/85 transition-opacity duration-200 ease-out group-hover:opacity-0"
+                  />
+                  <span>Enviar e-mail</span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3 inline-flex translate-x-2 items-center opacity-0 transition-[translate,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                >
+                  <ArrowUpRightIcon className="h-4 w-4" />
+                </span>
               </a>
               <button
                 type="button"
@@ -396,7 +419,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[var(--border)] pt-5 text-sm text-[var(--muted)]">
+          <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--border)] pt-5 text-sm text-[var(--muted)]">
             <a
               href={PROFILE.resumeUrl}
               download={PROFILE.resumeFilename}
@@ -404,6 +427,28 @@ export function ContactSection() {
             >
               <DownloadIcon className="h-4 w-4" />
               <span>Baixar currículo (PDF)</span>
+            </a>
+            <span aria-hidden="true" className="text-[var(--subtle)]">
+              ·
+            </span>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[var(--fg)]"
+            >
+              LinkedIn
+            </a>
+            <span aria-hidden="true" className="text-[var(--subtle)]">
+              ·
+            </span>
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap transition-colors duration-150 hover:text-[var(--fg)]"
+            >
+              GitHub
             </a>
           </div>
         </div>
@@ -435,7 +480,7 @@ export function ContactSection() {
               </div>
 
               <div className="min-w-0">
-                <p className="truncate text-lg font-semibold tracking-tight text-[var(--fg)]">
+                <p className="font-display truncate text-lg font-bold tracking-tight text-[var(--fg)]">
                   @{discordUsername}
                 </p>
                 {statusInfo ? (
@@ -492,9 +537,18 @@ export function ContactSection() {
                 </>
               )}
             </button>
+            <a
+              href={`https://discord.com/users/${PROFILE.discord.userId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-medium text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)]"
+            >
+              <span>Abrir perfil</span>
+              <ArrowUpRightIcon className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
-      </div>
+      </AnimatedContent>
     </section>
   );
 }

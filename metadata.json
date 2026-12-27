@@ -1,6 +1,6 @@
 {
   "name": "jonas.dev — Portfólio",
-  "description": "Portfólio de Jonas Chaves — estudante de Ciência da Computação com foco em desenvolvimento front-end, Python, Java e SQL.",
+  "description": "Portfólio de Jonas Chaves.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

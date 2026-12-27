@@ -1,23 +1,21 @@
 import {useEffect, useState} from 'react';
 import {ContactSection} from './components/ContactSection';
-import {HeroCodeBackdrop} from './components/HeroCodeBackdrop';
 import {
   ArrowUpRightIcon,
+  DatabaseIcon,
   DownloadIcon,
   GitHubIcon,
+  LayoutIcon,
   LinkedInIcon,
-  TechIcon,
-  UpcomingLayersIllustration,
 } from './components/Icons';
+import {AnimatedContent} from './components/AnimatedContent';
+import {BorderGlow} from './components/BorderGlow';
+import {FlipCard} from './components/FlipCard';
 import {Navbar} from './components/Navbar';
-import {ProjectModal} from './components/ProjectModal';
-import {
-  PROFILE,
-  PROJECTS,
-  TECHNOLOGIES,
-  type ProjectItem,
-  type ThemeMode,
-} from './data/portfolio';
+import {ProjectsShowcase} from './components/ProjectsShowcase';
+import {TechGrid} from './components/TechGrid';
+import {TechText} from './components/TechText';
+import {PROFILE, type ThemeMode} from './data/portfolio';
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -29,11 +27,32 @@ function getInitialTheme(): ThemeMode {
   }
 }
 
+const FOCUS_ITEMS = [
+  {
+    id: 'frontend',
+    label: 'Front-end',
+    value:
+      'Interfaces web e desktop com React, React Native, Electron, TypeScript e JavaScript.',
+  },
+  {
+    id: 'backend',
+    label: 'Back-end & dados',
+    value:
+      'Lógica de programação, estrutura de dados e estudo contínuo em Java e SQL.',
+  },
+  {
+    id: 'availability',
+    label: 'Disponibilidade',
+    value:
+      'Aberto a oportunidades júnior, estágio e novos projetos de desenvolvimento.',
+  },
+] as const;
+
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [activeSection, setActiveSection] = useState<string>('inicio');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
-    null,
+  const [backAvatarSrc, setBackAvatarSrc] = useState<string>(
+    PROFILE.avatarBackUrl,
   );
 
   useEffect(() => {
@@ -54,31 +73,52 @@ export default function App() {
 
   useEffect(() => {
     const sectionIds = ['inicio', 'projetos', 'conhecimentos', 'contato'];
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let rafId = 0;
 
-    if (elements.length === 0 || !('IntersectionObserver' in window)) {
-      return;
-    }
+    const updateActiveSection = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      const doc = document.documentElement;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveSection(visible[0].target.id);
+      if (scrollY < 48) {
+        setActiveSection((prev) => (prev === 'inicio' ? prev : 'inicio'));
+        return;
+      }
+
+      if (scrollY + window.innerHeight >= doc.scrollHeight - 24) {
+        setActiveSection((prev) => (prev === 'contato' ? prev : 'contato'));
+        return;
+      }
+
+      const probeLine = Math.min(window.innerHeight * 0.35, 280);
+      let current = sectionIds[0];
+
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= probeLine) {
+          current = id;
         }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.35, 0.6],
-      },
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleUpdate = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActiveSection);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', scheduleUpdate, {passive: true});
+    window.addEventListener('resize', scheduleUpdate, {passive: true});
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleUpdate);
+      window.removeEventListener('resize', scheduleUpdate);
+    };
   }, []);
 
   const toggleTheme = () => {
@@ -96,225 +136,323 @@ export default function App() {
       <main>
         <section
           id="inicio"
-          className="relative overflow-hidden px-5 pb-16 pt-14 sm:px-6 sm:pb-24 sm:pt-18"
+          className="px-5 pb-16 pt-24 sm:px-6 sm:pb-22 sm:pt-28"
         >
-          <HeroCodeBackdrop />
-
-          <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center">
-            <div className="hero-glow-bg relative mb-7 flex h-52 w-52 items-center justify-center rounded-full sm:h-60 sm:w-60">
-              <img
-                src={PROFILE.avatarUrl}
-                alt={PROFILE.avatarAlt}
-                width={156}
-                height={156}
-                decoding="async"
-                fetchPriority="high"
-                className="h-36 w-36 rounded-full border-[3px] border-[var(--accent-ring)] object-cover object-top transition-transform duration-200 ease-out hover:scale-[1.06] sm:h-[156px] sm:w-[156px]"
-              />
-            </div>
-
-          <h1 className="max-w-2xl text-[clamp(2.1rem,5vw,3.5rem)] leading-[1.12] font-bold tracking-tight [text-wrap:balance]">
-            <span className="block text-[var(--fg)]">{PROFILE.headlineTop}</span>
-            <span className="block text-[var(--accent)]">
-              {PROFILE.headlineAccent}
-            </span>
+          <h1 className="sr-only">
+            {PROFILE.name} — {PROFILE.headlineTop} {PROFILE.headlineAccent}
           </h1>
 
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--muted)] sm:text-base">
-            {PROFILE.subtitle}
-          </p>
+          <div className="mx-auto max-w-6xl text-center">
+            <p className="mb-1 text-[11px] font-medium tracking-[0.22em] text-[var(--accent)] uppercase sm:mb-2">
+              {PROFILE.headlineTop} {PROFILE.headlineAccent}
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#contato"
-              className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[var(--accent-hover)]"
-            >
-              Fale comigo
-            </a>
-            <a
-              href={PROFILE.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
-            >
-              <LinkedInIcon className="h-4 w-4" />
-              <span>LinkedIn</span>
-            </a>
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
-            >
-              <GitHubIcon className="h-4 w-4" />
-              <span>GitHub</span>
-            </a>
+            <div className="h-[104px] w-full sm:h-[136px] md:h-[168px] lg:h-[192px]">
+              <TechText
+                text="JONAS CHAVES"
+                fontFamily="'Syne', 'Manrope', sans-serif"
+                fontWeight={800}
+                fontSize={220}
+                letterSpacing={-0.02}
+                align="center"
+                color={theme === 'dark' ? '#f1f3f1' : '#141814'}
+                accentColor={theme === 'dark' ? '#639644' : '#47782c'}
+                reveal="letter"
+                dashLength={4}
+                dashGap={2}
+                strokeWidth={1.6}
+                specks={15}
+                intro="none"
+                clickKick
+                guides={false}
+              />
+            </div>
           </div>
 
-          <a
-            href={PROFILE.resumeUrl}
-            download={PROFILE.resumeFilename}
-            className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
-          >
-            <DownloadIcon className="h-3.5 w-3.5" />
-            <span>Baixar currículo (PDF)</span>
-          </a>
+          <div className="mx-auto mt-6 max-w-5xl border-t border-[var(--border)] pt-10 sm:mt-8 sm:pt-14">
+            <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-2 md:gap-12 lg:gap-16">
+              <AnimatedContent
+                trigger="mount"
+                distance={16}
+                duration={0.48}
+                delay={0.04}
+                stagger={0.05}
+                className="flex flex-col text-left"
+              >
+                <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
+                  Sobre mim
+                </p>
 
-          <div className="mt-10 flex flex-col items-center gap-3.5">
-            <span className="text-[11px] font-medium tracking-[0.16em] text-[var(--subtle)] uppercase">
-              Conhecimentos
-            </span>
-            <ul
-              aria-label="Tecnologias principais"
-              className="flex flex-wrap items-center justify-center gap-5 text-[var(--muted)] sm:gap-6"
-            >
-              {TECHNOLOGIES.map((tech) => (
-                <li key={tech.id} title={tech.name}>
-                  <TechIcon id={tech.id} className="h-5 w-5" />
-                  <span className="sr-only">{tech.name}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+                <h2 className="mt-4 max-w-[30ch] font-display text-[1.4rem] leading-[1.3] font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-[1.65rem] [text-wrap:balance]">
+                  {PROFILE.aboutHeading}
+                </h2>
+
+                {PROFILE.aboutParagraphs.map((paragraph, index) => (
+                  <p
+                    key={paragraph.slice(0, 24)}
+                    className={`${
+                      index === 0 ? 'mt-6' : 'mt-4'
+                    } max-w-[48ch] text-[15px] leading-[1.72] text-[var(--muted)] sm:text-[15.5px]`}
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </AnimatedContent>
+
+              <AnimatedContent
+                trigger="mount"
+                distance={18}
+                duration={0.5}
+                delay={0.1}
+                className="flex flex-col items-center md:items-end"
+              >
+                <div className="flex w-full max-w-[340px] flex-col items-center">
+                  <FlipCard
+                    front={
+                      <img
+                        src={PROFILE.avatarUrl}
+                        alt={PROFILE.avatarAlt}
+                        width={340}
+                        height={340}
+                        decoding="async"
+                        fetchPriority="high"
+                        className="h-full w-full object-cover object-top"
+                      />
+                    }
+                    back={
+                      <img
+                        src={backAvatarSrc}
+                        alt={PROFILE.avatarBackAlt}
+                        width={340}
+                        height={340}
+                        decoding="async"
+                        onError={() => setBackAvatarSrc(PROFILE.avatarUrl)}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    }
+                    axis="y"
+                    flipOnClick
+                    draggable
+                    tilt
+                    tiltMax={10}
+                    glare
+                    glareOpacity={0.18}
+                    hoverScale={1.025}
+                    perspective={1100}
+                    stiffness={170}
+                    damping={20}
+                    width={340}
+                    height={340}
+                    square
+                    radius={16}
+                    background={theme === 'dark' ? '#151715' : '#ffffff'}
+                    color={theme === 'dark' ? '#f1f3f1' : '#141814'}
+                    shadow
+                    shadowColor="#000000"
+                    shadowOpacity={theme === 'dark' ? 0.42 : 0.16}
+                    ariaLabel="Foto de perfil de Jonas Chaves — clique ou arraste para ver a segunda foto"
+                  />
+
+                  <div className="mt-5 w-full space-y-2.5">
+                    <a
+                      href="#contato"
+                      className="group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-full bg-[var(--accent)] px-7 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--accent-hover)]"
+                    >
+                      <span className="inline-flex items-center gap-2 transition-[translate] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-3">
+                        <span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-white/85 transition-opacity duration-200 ease-out group-hover:opacity-0"
+                        />
+                        <span>Fale comigo</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-4 inline-flex translate-x-2 items-center opacity-0 transition-[translate,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                      >
+                        <ArrowUpRightIcon className="h-4 w-4" />
+                      </span>
+                    </a>
+
+                    <div className="grid grid-cols-2 gap-2.5">
+                      <a
+                        href={PROFILE.linkedinUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                      >
+                        <LinkedInIcon className="h-4 w-4" />
+                        <span>LinkedIn</span>
+                      </a>
+                      <a
+                        href={PROFILE.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                      >
+                        <GitHubIcon className="h-4 w-4" />
+                        <span>GitHub</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <a
+                    href={PROFILE.resumeUrl}
+                    download={PROFILE.resumeFilename}
+                    className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
+                  >
+                    <DownloadIcon className="h-3.5 w-3.5" />
+                    <span>Baixar currículo (PDF)</span>
+                  </a>
+                </div>
+              </AnimatedContent>
+            </div>
+
+            <div className="mt-12 sm:mt-16">
+              <AnimatedContent
+                distance={18}
+                duration={0.46}
+                stagger={0.06}
+                threshold={0.08}
+                className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+              >
+                {FOCUS_ITEMS.map((item) => (
+                  <BorderGlow
+                    key={item.id}
+                    edgeSensitivity={22}
+                    glowColor={theme === 'dark' ? '97 38 48' : '99 46 32'}
+                    backgroundColor={theme === 'dark' ? '#151715' : '#ffffff'}
+                    borderRadius={16}
+                    glowRadius={26}
+                    glowIntensity={theme === 'dark' ? 0.9 : 0.65}
+                    coneSpread={25}
+                    fillOpacity={theme === 'dark' ? 0.24 : 0.14}
+                    colors={
+                      theme === 'dark'
+                        ? ['#639644', '#8cc268', '#3f6b29']
+                        : ['#47782c', '#6ca34b', '#2f541c']
+                    }
+                    className="h-full"
+                  >
+                    <div className="flex h-full flex-col p-5 sm:p-6">
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+                        {item.id === 'frontend' ? (
+                          <LayoutIcon className="h-[18px] w-[18px]" />
+                        ) : item.id === 'backend' ? (
+                          <DatabaseIcon className="h-[18px] w-[18px]" />
+                        ) : (
+                          <span
+                            aria-hidden="true"
+                            className="h-2.5 w-2.5 rounded-full bg-[var(--accent)]"
+                          />
+                        )}
+                      </div>
+                      <h3 className="mt-4 font-display text-[15px] font-semibold tracking-[-0.01em] text-[var(--fg)]">
+                        {item.label}
+                      </h3>
+                      <p className="mt-1.5 text-[13.5px] leading-relaxed text-[var(--muted)]">
+                        {item.value}
+                      </p>
+                    </div>
+                  </BorderGlow>
+                ))}
+              </AnimatedContent>
+            </div>
           </div>
         </section>
 
         <section
           id="projetos"
-          className="mx-auto max-w-5xl scroll-mt-20 px-5 py-16 sm:px-6 sm:py-20"
+          className="mx-auto max-w-5xl scroll-mt-20 border-t border-[var(--border)] px-5 py-16 sm:px-6 sm:py-22"
         >
-          <h2 className="mb-9 text-center text-sm font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
-            Projetos
-          </h2>
+          <AnimatedContent
+            distance={16}
+            duration={0.42}
+            stagger={0.05}
+            className="mb-10"
+          >
+            <p className="text-xs font-medium tracking-[0.14em] text-[var(--subtle)] uppercase">
+              Projetos
+            </p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">
+              Meus projetos
+            </h2>
+          </AnimatedContent>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {PROJECTS.map((project) => {
-              const isScreenshot =
-                project.type === 'screenshot' && project.screenshots;
-
-              return (
-                <article
-                  key={project.id}
-                  onClick={() => setSelectedProject(project)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      setSelectedProject(project);
-                    }
-                  }}
-                  aria-label={`Abrir detalhes do projeto ${project.title}`}
-                  className="group flex cursor-pointer flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 transition-colors duration-150 hover:border-[var(--border-strong)]"
-                >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]">
-                    {isScreenshot && project.screenshots ? (
-                      <>
-                        <img
-                          src={
-                            theme === 'dark'
-                              ? project.screenshots.dark
-                              : project.screenshots.light
-                          }
-                          alt={`Prévia do ${project.title} em modo ${
-                            theme === 'dark' ? 'escuro' : 'claro'
-                          }`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full scale-[1.06] object-cover blur-[6px]"
-                        />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/25 transition-colors duration-150 group-hover:bg-black/35 dark:bg-black/35 dark:group-hover:bg-black/45">
-                          <span className="rounded-full border border-white/25 bg-black/55 px-4 py-1.5 text-xs font-medium tracking-wide text-white">
-                            Ver captura completa
-                          </span>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center">
-                        <UpcomingLayersIllustration />
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between gap-4 px-2 pb-1.5 pt-4">
-                    <div className="min-w-0">
-                      <h3 className="truncate text-base font-semibold text-[var(--fg)]">
-                        {project.title}
-                      </h3>
-                      {project.subtitle && (
-                        <p className="mt-0.5 truncate text-sm text-[var(--muted)]">
-                          {project.subtitle}
-                        </p>
-                      )}
-                    </div>
-
-                    <span
-                      aria-hidden="true"
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--muted)] transition-colors duration-150 group-hover:border-[var(--accent)] group-hover:text-[var(--fg)]"
-                    >
-                      <ArrowUpRightIcon className="h-4 w-4" />
-                    </span>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+          <AnimatedContent distance={20} duration={0.48} delay={0.04}>
+            <ProjectsShowcase theme={theme} />
+          </AnimatedContent>
         </section>
 
         <section
           id="conhecimentos"
-          className="mx-auto max-w-5xl scroll-mt-20 px-5 py-16 sm:px-6 sm:py-24"
+          className="mx-auto max-w-5xl scroll-mt-20 border-t border-[var(--border)] px-5 py-16 sm:px-6 sm:py-22"
         >
-          <div className="mb-10">
+          <AnimatedContent
+            distance={16}
+            duration={0.42}
+            stagger={0.05}
+            className="mb-10"
+          >
             <p className="text-xs font-medium tracking-[0.14em] text-[var(--subtle)] uppercase">
               Conhecimentos
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">
               Tecnologias &amp; ferramentas
             </h2>
-          </div>
+          </AnimatedContent>
 
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--border)] sm:grid-cols-3 lg:grid-cols-7">
-            {TECHNOLOGIES.map((tech, index) => (
-              <li
-                key={tech.id}
-                className={`flex flex-col items-center justify-center gap-3.5 bg-[var(--surface)] px-4 py-8 text-[var(--fg)] transition-colors duration-150 hover:bg-[var(--surface-alt)] sm:py-10 ${
-                  index === TECHNOLOGIES.length - 1
-                    ? 'col-span-2 sm:col-span-3 lg:col-span-1'
-                    : ''
-                }`}
-              >
-                <TechIcon id={tech.id} className="h-10 w-10" />
-                <span className="text-sm font-medium tracking-tight text-[var(--fg)] sm:text-[15px]">
-                  {tech.name}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <AnimatedContent distance={20} duration={0.48} delay={0.04}>
+            <TechGrid />
+          </AnimatedContent>
         </section>
 
-        <div className="relative overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="footer-stars-backdrop pointer-events-none absolute inset-0 opacity-[0.22] dark:opacity-[0.26]"
-          />
-          <div className="relative z-10">
-            <ContactSection />
+        <div className="border-t border-[var(--border)]">
+          <ContactSection />
 
-            <footer className="border-t border-[var(--border)] px-5 py-8 text-center">
-              <p className="text-xs text-[var(--subtle)]">
-                {PROFILE.brand} — © 2026
-              </p>
-            </footer>
-          </div>
+          <footer className="border-t border-[var(--border)] bg-[var(--surface)]/85 px-5 py-8 backdrop-blur-md sm:px-6">
+            <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-xs text-[var(--subtle)] sm:flex-row">
+                <p>
+                  <span className="font-display font-semibold text-[var(--fg)]">
+                    {PROFILE.brand}
+                  </span>{' '}
+                  — © 2026
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors duration-150 hover:text-[var(--fg)]"
+                  >
+                    GitHub
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="transition-colors duration-150 hover:text-[var(--fg)]"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href={PROFILE.resumeUrl}
+                    download={PROFILE.resumeFilename}
+                    className="transition-colors duration-150 hover:text-[var(--fg)]"
+                  >
+                    Currículo
+                  </a>
+                  <a
+                    href="#inicio"
+                    className="transition-colors duration-150 hover:text-[var(--accent)]"
+                  >
+                    Voltar ao topo ↑
+                  </a>
+                </div>
+            </div>
+          </footer>
         </div>
       </main>
-
-      <ProjectModal
-        project={selectedProject}
-        activeTheme={theme}
-        onClose={() => setSelectedProject(null)}
-      />
     </div>
   );
 }
