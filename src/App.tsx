@@ -62,7 +62,7 @@ export default function App() {
 
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0d0f0d' : '#f4f6f3');
+      meta.setAttribute('content', theme === 'dark' ? '#0c0c0e' : '#f4f6f3');
     }
 
     try {
@@ -133,7 +133,7 @@ export default function App() {
         className="pointer-events-none fixed inset-0 z-0"
       >
         <DotGrid
-          baseColor={theme === 'dark' ? '#262c25' : '#cfd5cb'}
+          baseColor={theme === 'dark' ? '#2a2a30' : '#cfd5cb'}
           activeColor={theme === 'dark' ? '#53783d' : '#6d9454'}
           shape="circle"
           dotSize={2.4}
@@ -183,7 +183,7 @@ export default function App() {
                 fontSize={220}
                 letterSpacing={-0.02}
                 align="center"
-                color={theme === 'dark' ? '#f1f3f1' : '#141814'}
+                color={theme === 'dark' ? '#f4f4f5' : '#141814'}
                 accentColor={theme === 'dark' ? '#639644' : '#47782c'}
                 reveal="letter"
                 dashLength={4}
@@ -295,8 +295,8 @@ export default function App() {
                     height={340}
                     square
                     radius={16}
-                    background={theme === 'dark' ? '#151715' : '#ffffff'}
-                    color={theme === 'dark' ? '#f1f3f1' : '#141814'}
+                    background={theme === 'dark' ? '#141416' : '#ffffff'}
+                    color={theme === 'dark' ? '#f4f4f5' : '#141814'}
                     shadow
                     shadowColor="#000000"
                     shadowOpacity={theme === 'dark' ? 0.42 : 0.16}

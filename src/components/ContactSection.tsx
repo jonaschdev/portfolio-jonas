@@ -949,7 +949,7 @@ export function ContactSection({theme}: {theme: ThemeMode}) {
             <div
               className={`relative h-[108px] w-full overflow-hidden ${
                 !activeBannerSrc && !profileExtra.bannerColor
-                  ? 'bg-gradient-to-br from-[#e2e6df] via-[#d7ddd3] to-[#cad2c5] dark:from-[#23272e] dark:via-[#1b1f24] dark:to-[#161916]'
+                  ? 'bg-gradient-to-br from-[#e2e6df] via-[#d7ddd3] to-[#cad2c5] dark:from-[#232328] dark:via-[#1b1b1f] dark:to-[#141416]'
                   : ''
               }`}
               style={

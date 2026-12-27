@@ -17,15 +17,15 @@
 }
 
 .dark {
-  --bg: #0d0f0d;
-  --surface: #151715;
-  --surface-alt: #1b1e1b;
-  --surface-hover: #222622;
-  --border: #242924;
-  --border-strong: #323832;
-  --fg: #f1f3f1;
-  --muted: #9ba19b;
-  --subtle: #787f78;
+  --bg: #0c0c0e;
+  --surface: #141416;
+  --surface-alt: #1b1b1e;
+  --surface-hover: #232327;
+  --border: #26262b;
+  --border-strong: #35353c;
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --subtle: #71717a;
   --accent: #639644;
   --accent-hover: #72a950;
   --accent-soft: rgba(99, 150, 68, 0.14);

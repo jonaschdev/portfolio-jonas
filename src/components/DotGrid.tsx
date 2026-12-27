@@ -180,7 +180,7 @@ export interface DotGridProps {
 export function DotGrid({
   dotSize = 2.4,
   gap = 26,
-  baseColor = '#262c25',
+  baseColor = '#2a2a30',
   activeColor = '#53783d',
   proximity = 120,
   strength = 0.55,
