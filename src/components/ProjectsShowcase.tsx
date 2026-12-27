@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {type CSSProperties, useEffect, useRef, useState} from 'react';
 import {PROJECTS, type ThemeMode} from '../data/portfolio';
 import {
   ArrowUpRightIcon,
@@ -7,6 +7,7 @@ import {
   GitHubIcon,
   UpcomingLayersIllustration,
 } from './Icons';
+import {SpotlightCard} from './SpotlightCard';
 
 interface ProjectsShowcaseProps {
   theme: ThemeMode;
@@ -86,7 +87,18 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
         if (event.key === 'ArrowRight') goTo(currentIndex + 1);
       }}
     >
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-[border-color] duration-300">
+      <SpotlightCard
+        theme={theme}
+        restingBorder={false}
+        intensity={0}
+        borderGlow={theme === 'dark' ? 0.36 : 0.26}
+        spotlightSize={320}
+        proximity={80}
+        smoothing={0.3}
+        flare={false}
+        grain={0}
+        style={{'--spotlight-card-surface': 'var(--surface)'} as CSSProperties}
+      >
         {/* Modo recolhido: encolhe e desaparece suavemente ao expandir */}
         <div
           aria-hidden={isExpanded}
@@ -359,7 +371,7 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
             </div>
           </div>
         </div>
-      </div>
+      </SpotlightCard>
 
       {/* Indicadores sempre fora e abaixo do card */}
       <div

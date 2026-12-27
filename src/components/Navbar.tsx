@@ -85,7 +85,7 @@ export function Navbar({activeSection, theme, onToggleTheme}: NavbarProps) {
         }`}
       >
         <span className="relative block h-[3px] w-full overflow-hidden bg-[var(--border)]/65 backdrop-blur-sm">
-          {/* Divisórias discretas das sessões */}
+          {/* Divisórias discretas das seções */}
           <span
             aria-hidden="true"
             className="absolute inset-0 grid grid-cols-4"
@@ -100,7 +100,7 @@ export function Navbar({activeSection, theme, onToggleTheme}: NavbarProps) {
             ))}
           </span>
 
-          {/* Barrinha verde deslizando de sessão em sessão */}
+          {/* Barrinha verde deslizando de seção em seção */}
           <span
             aria-hidden="true"
             style={{

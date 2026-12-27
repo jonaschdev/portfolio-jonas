@@ -1,0 +1,76 @@
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--spotlight-card-surface, #111111);
+  box-shadow: var(--spotlight-card-shadow, none);
+}
+
+.spotlight-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.spotlight-card__light,
+.spotlight-card__grain,
+.spotlight-card__border,
+.spotlight-card__edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.spotlight-card__light {
+  inset: auto;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  opacity: 0;
+  border-radius: 50%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.spotlight-card__grain {
+  z-index: 0;
+  background-size: 160px 160px;
+  mix-blend-mode: overlay;
+  opacity: 0;
+}
+
+.spotlight-card__border,
+.spotlight-card__edge {
+  z-index: 2;
+  padding: 1px;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.spotlight-card__border {
+  background: var(--spotlight-card-border, rgba(255, 255, 255, 0.08));
+}
+
+.spotlight-card__edge {
+  overflow: hidden;
+}
+
+.spotlight-card__edge-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}

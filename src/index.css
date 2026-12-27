@@ -3,7 +3,6 @@
 
 :root {
   --bg: #f4f6f3;
-  --header-bg: rgba(244, 246, 243, 0.96);
   --surface: #ffffff;
   --surface-alt: #ecefe9;
   --surface-hover: #e4e9e0;
@@ -15,13 +14,10 @@
   --accent: #47782c;
   --accent-hover: #3b6623;
   --accent-soft: #e6efe0;
-  --accent-ring: #5a8f3c;
-  --modal-backdrop: rgba(20, 24, 20, 0.68);
 }
 
 .dark {
   --bg: #0d0f0d;
-  --header-bg: rgba(17, 19, 17, 0.96);
   --surface: #151715;
   --surface-alt: #1b1e1b;
   --surface-hover: #222622;
@@ -33,8 +29,6 @@
   --accent: #639644;
   --accent-hover: #72a950;
   --accent-soft: rgba(99, 150, 68, 0.14);
-  --accent-ring: #6ca34b;
-  --modal-backdrop: rgba(6, 8, 6, 0.84);
 }
 
 @layer base {
@@ -102,40 +96,34 @@
 }
 
 @supports not selector(::-webkit-scrollbar) {
-  html,
-  .custom-scrollbar {
+  html {
     scrollbar-width: thin;
     scrollbar-color: var(--border-strong) transparent;
   }
 }
 
-html::-webkit-scrollbar,
-.custom-scrollbar::-webkit-scrollbar {
+html::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-html::-webkit-scrollbar-track,
-.custom-scrollbar::-webkit-scrollbar-track {
+html::-webkit-scrollbar-track {
   background: transparent;
   margin: 6px 0;
 }
 
-html::-webkit-scrollbar-thumb,
-.custom-scrollbar::-webkit-scrollbar-thumb {
+html::-webkit-scrollbar-thumb {
   background-color: var(--border-strong);
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
 
-html::-webkit-scrollbar-thumb:hover,
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+html::-webkit-scrollbar-thumb:hover {
   background-color: var(--accent);
 }
 
-html::-webkit-scrollbar-corner,
-.custom-scrollbar::-webkit-scrollbar-corner {
+html::-webkit-scrollbar-corner {
   background: transparent;
 }
 

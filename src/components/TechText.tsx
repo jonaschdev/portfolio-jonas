@@ -1,4 +1,5 @@
 import {type CSSProperties, useEffect, useRef} from 'react';
+import {createPortal} from 'react-dom';
 
 import './TechText.css';
 
@@ -194,6 +195,7 @@ export function TechText({
 }: TechTextProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const overlayRef = useRef<HTMLCanvasElement | null>(null);
   const settingsRef = useRef<Settings | null>(null);
   const wakeRef = useRef<() => void>(() => {});
   const invalidateRef = useRef<() => void>(() => {});
@@ -234,6 +236,8 @@ export function TechText({
     const container = containerRef.current;
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext('2d');
+    const overlay = overlayRef.current;
+    const overlayCtx = overlay?.getContext('2d') ?? null;
     const scratch = document.createElement('canvas');
     const scratchCtx = scratch.getContext('2d');
     if (!container || !canvas || !ctx || !scratchCtx) return undefined;
@@ -271,6 +275,7 @@ export function TechText({
     let introducing = false;
     let fontsReady = !document.fonts;
     let guideAlpha = 0;
+    let overlayActive = false;
     const kicks: KickEvent[] = [];
     const press = {x: 0, y: 0, time: 0, index: -1};
     const pointer = {x: 0, y: 0, inside: false};
@@ -625,15 +630,20 @@ export function TechText({
       return [frame.x1, frame.y2 - d, -1, 0];
     };
 
-    const drawSpecks = (s: Settings, a: number, accent: string) => {
+    const drawSpecks = (
+      target: CanvasRenderingContext2D,
+      s: Settings,
+      a: number,
+      accent: string,
+    ) => {
       const w = frame.x2 - frame.x1;
       const h = frame.y2 - frame.y1;
       if (w < 2 || h < 2) return;
       const perimeter = 2 * (w + h);
       const seed = frame.index + 1;
       const grid = 3;
-      ctx.fillStyle = accent;
-      ctx.strokeStyle = accent;
+      target.fillStyle = accent;
+      target.strokeStyle = accent;
 
       for (let k = 0; k < s.specks; k++) {
         const period = 0.5 + noise(seed, k, 11) * 1.2;
@@ -669,14 +679,14 @@ export function TechText({
         const alpha = a * (large ? 0.3 + 0.4 * tone : 0.3 + 0.6 * tone) * blink;
         const left = Math.round(x - size / 2);
         const top = Math.round(y - size / 2);
-        ctx.globalAlpha = alpha;
+        target.globalAlpha = alpha;
         if (tone < 0.26 || (large && tone < 0.78)) {
-          ctx.strokeRect(left + 0.5, top + 0.5, size, size);
+          target.strokeRect(left + 0.5, top + 0.5, size, size);
           if (large && tone > 0.5) {
-            ctx.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
+            target.fillRect(Math.round(x) - 1, Math.round(y) - 1, 2, 2);
           }
         } else {
-          ctx.fillRect(left, top, size, size);
+          target.fillRect(left, top, size, size);
         }
       }
 
@@ -685,8 +695,8 @@ export function TechText({
         for (let i = 0; i < 4; i++) {
           const [x, y] = perimeterPoint(head - i * 6, w, h);
           const size = i === 0 ? 3 : 2;
-          ctx.globalAlpha = a * [0.95, 0.55, 0.32, 0.16][i];
-          ctx.fillRect(
+          target.globalAlpha = a * [0.95, 0.55, 0.32, 0.16][i];
+          target.fillRect(
             Math.round(x - size / 2),
             Math.round(y - size / 2),
             size,
@@ -694,10 +704,16 @@ export function TechText({
           );
         }
       }
-      ctx.globalAlpha = 1;
+      target.globalAlpha = 1;
     };
 
-    const drawFrame = (s: Settings, accent: string) => {
+    const drawFrame = (
+      target: CanvasRenderingContext2D,
+      s: Settings,
+      accent: string,
+      ox = 0,
+      oy = 0,
+    ) => {
       const glyph = glyphs[frame.index];
       if (!glyph || frame.alpha < 0.01) return;
       const a = frame.alpha;
@@ -705,60 +721,60 @@ export function TechText({
       const y1 = crisp(frame.y1);
       const x2 = crisp(frame.x2);
       const y2 = crisp(frame.y2);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = accent;
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 1;
+      target.setTransform(dpr, 0, 0, dpr, ox * dpr, oy * dpr);
+      target.fillStyle = accent;
+      target.strokeStyle = accent;
+      target.lineWidth = 1;
 
       const moved = Math.hypot(glyph.offset.x, glyph.offset.y);
       if (moved > 1) {
         const hx = (glyph.box.x1 + glyph.box.x2) / 2;
         const hy = (glyph.box.y1 + glyph.box.y2) / 2;
-        ctx.beginPath();
-        ctx.moveTo(hx, hy);
-        ctx.lineTo(hx + glyph.offset.x, hy + glyph.offset.y);
-        ctx.setLineDash([3, 4]);
-        ctx.globalAlpha = 0.45 * a;
-        ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.beginPath();
-        ctx.rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 4);
-        ctx.globalAlpha = 0.7 * a;
-        ctx.fill();
+        target.beginPath();
+        target.moveTo(hx, hy);
+        target.lineTo(hx + glyph.offset.x, hy + glyph.offset.y);
+        target.setLineDash([3, 4]);
+        target.globalAlpha = 0.45 * a;
+        target.stroke();
+        target.setLineDash([]);
+        target.beginPath();
+        target.rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 4);
+        target.globalAlpha = 0.7 * a;
+        target.fill();
       }
 
-      ctx.beginPath();
-      ctx.rect(x1, y1, x2 - x1, y2 - y1);
-      ctx.globalAlpha = 0.55 * a;
-      ctx.stroke();
+      target.beginPath();
+      target.rect(x1, y1, x2 - x1, y2 - y1);
+      target.globalAlpha = 0.55 * a;
+      target.stroke();
 
-      ctx.beginPath();
+      target.beginPath();
       for (const [cx, cy] of [
         [x1, y1],
         [x2, y1],
         [x2, y2],
         [x1, y2],
       ]) {
-        ctx.rect(Math.round(cx) - 2, Math.round(cy) - 2, 5, 5);
+        target.rect(Math.round(cx) - 2, Math.round(cy) - 2, 5, 5);
       }
-      ctx.globalAlpha = 0.95 * a;
-      ctx.fill();
-      ctx.globalAlpha = 1;
+      target.globalAlpha = 0.95 * a;
+      target.fill();
+      target.globalAlpha = 1;
 
-      if (s.specks > 0) drawSpecks(s, a, accent);
+      if (s.specks > 0) drawSpecks(target, s, a, accent);
 
       if (!s.labels) return;
-      ctx.font = LABEL_FONT;
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'bottom';
-      ctx.fillStyle = accent;
-      ctx.globalAlpha = 0.72 * a;
+      target.font = LABEL_FONT;
+      target.textAlign = 'left';
+      target.textBaseline = 'bottom';
+      target.fillStyle = accent;
+      target.globalAlpha = 0.72 * a;
       const label =
         moved > 1
           ? `${signed(Math.round(glyph.offset.x))}, ${signed(Math.round(-glyph.offset.y))}`
           : `${glyph.char}  ${Math.round(glyph.box.x2 - glyph.box.x1)} × ${Math.round(glyph.box.y2 - glyph.box.y1)}`;
-      ctx.fillText(label, Math.round(frame.x1), Math.round(frame.y1) - 7);
-      ctx.globalAlpha = 1;
+      target.fillText(label, Math.round(frame.x1), Math.round(frame.y1) - 7);
+      target.globalAlpha = 1;
     };
 
     const drawLines = (
@@ -1159,6 +1175,14 @@ export function TechText({
         container.style.cursor = nextCursor;
       }
 
+      const isGlyphDisplaced = (glyph: Glyph, idx: number) =>
+        Boolean(overlay && overlayCtx) &&
+        (idx === dragging || Math.hypot(glyph.offset.x, glyph.offset.y) > 0.5);
+      const hasDisplaced = glyphs.some((glyph, i) => isGlyphDisplaced(glyph, i));
+      const frameGlyph = glyphs[frame.index];
+      const frameOnOverlay =
+        Boolean(frameGlyph) && isGlyphDisplaced(frameGlyph, frame.index);
+
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
@@ -1178,6 +1202,28 @@ export function TechText({
       } else if (guideAlpha > 0.005) {
         drawLines(s, view, accent, guideAlpha * 0.6, () => 1);
       }
+
+      let ox = 0;
+      let oy = 0;
+      if (hasDisplaced && overlay && overlayCtx) {
+        const cRect = container.getBoundingClientRect();
+        ox = cRect.left;
+        oy = cRect.top;
+        const vw = Math.max(1, Math.round(window.innerWidth * dpr));
+        const vh = Math.max(1, Math.round(window.innerHeight * dpr));
+        if (overlay.width !== vw) overlay.width = vw;
+        if (overlay.height !== vh) overlay.height = vh;
+        overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
+        overlayCtx.globalCompositeOperation = 'source-over';
+        overlayCtx.globalAlpha = 1;
+        overlayCtx.clearRect(0, 0, overlay.width, overlay.height);
+        overlayActive = true;
+      } else if (overlayActive && overlay && overlayCtx) {
+        overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
+        overlayCtx.clearRect(0, 0, overlay.width, overlay.height);
+        overlayActive = false;
+      }
+
       glyphs.forEach((glyph, i) => {
         if (introducing && introKind === 'assemble') {
           ensureCells(glyph, view);
@@ -1194,18 +1240,33 @@ export function TechText({
           }
         }
         if (glyph.shown < 0.001) return;
+        const onOverlay = isGlyphDisplaced(glyph, i) && overlayCtx;
+        const target = onOverlay ? overlayCtx : ctx;
+        const originX = onOverlay ? -ox * dpr : 0;
+        const originY = onOverlay ? -oy * dpr : 0;
         if (glyph.outline < 0.999) {
-          ctx.globalAlpha = (1 - glyph.outline) * glyph.shown;
-          blit(ctx, glyph.fill, glyph.offset.x, glyph.offset.y, 0, 0);
+          target.globalAlpha = (1 - glyph.outline) * glyph.shown;
+          blit(target, glyph.fill, glyph.offset.x, glyph.offset.y, originX, originY);
         }
         if (glyph.outline > 0.001) {
-          ctx.globalAlpha = glyph.outline * glyph.shown;
-          blit(ctx, glyph.dashes, glyph.offset.x, glyph.offset.y, 0, 0);
+          target.globalAlpha = glyph.outline * glyph.shown;
+          blit(
+            target,
+            glyph.dashes,
+            glyph.offset.x,
+            glyph.offset.y,
+            originX,
+            originY,
+          );
         }
-        ctx.globalAlpha = 1;
+        target.globalAlpha = 1;
       });
       if (presence > 0.001) drawReveal(s);
-      drawFrame(s, accent);
+      if (frameOnOverlay && overlayCtx) {
+        drawFrame(overlayCtx, s, accent, ox, oy);
+      } else {
+        drawFrame(ctx, s, accent, 0, 0);
+      }
 
       const settling =
         moving ||
@@ -1216,7 +1277,7 @@ export function TechText({
           presence - (s.reveal === 'area' && active && dragging < 0 ? 1 : 0),
         ) > 0.002 ||
         (frame.alpha > 0.01 && frame.alpha < 0.99);
-      if ((active || settling) && visible && alive) {
+      if ((active || settling) && (visible || dragging >= 0) && alive) {
         raf = requestAnimationFrame(tick);
       }
     };
@@ -1309,6 +1370,7 @@ export function TechText({
 
     const onScroll = () => {
       isScrolling = true;
+      if (overlayActive) wake();
       if (scrollTimer) window.clearTimeout(scrollTimer);
       scrollTimer = window.setTimeout(() => {
         isScrolling = false;
@@ -1361,6 +1423,10 @@ export function TechText({
       container.removeEventListener('pointerup', onUp);
       container.removeEventListener('pointercancel', onUp);
       container.removeEventListener('pointerleave', onLeave);
+      if (overlay && overlayCtx) {
+        overlayCtx.setTransform(1, 0, 0, 1, 0, 0);
+        overlayCtx.clearRect(0, 0, overlay.width, overlay.height);
+      }
       canvas.removeEventListener('contextrestored', invalidateLayout);
     };
   }, []);
@@ -1374,6 +1440,15 @@ export function TechText({
       aria-label={text}
     >
       <canvas ref={canvasRef} className="tech-text-canvas" />
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <canvas
+            ref={overlayRef}
+            aria-hidden="true"
+            className="tech-text-overlay"
+          />,
+          document.body,
+        )}
     </div>
   );
 }

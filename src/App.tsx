@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {type CSSProperties, useEffect, useState} from 'react';
 import {ContactSection} from './components/ContactSection';
 import {
   ArrowUpRightIcon,
@@ -9,10 +9,11 @@ import {
   LinkedInIcon,
 } from './components/Icons';
 import {AnimatedContent} from './components/AnimatedContent';
-import {BorderGlow} from './components/BorderGlow';
+import {DotGrid} from './components/DotGrid';
 import {FlipCard} from './components/FlipCard';
 import {Navbar} from './components/Navbar';
 import {ProjectsShowcase} from './components/ProjectsShowcase';
+import {SpotlightCard} from './components/SpotlightCard';
 import {TechGrid} from './components/TechGrid';
 import {TechText} from './components/TechText';
 import {PROFILE, type ThemeMode} from './data/portfolio';
@@ -44,7 +45,7 @@ const FOCUS_ITEMS = [
     id: 'availability',
     label: 'Disponibilidade',
     value:
-      'Aberto a oportunidades júnior, estágio e novos projetos de desenvolvimento.',
+      'Aberto a estágios, oportunidades júnior e novos projetos de desenvolvimento.',
   },
 ] as const;
 
@@ -126,14 +127,41 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-150">
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-150">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0"
+      >
+        <DotGrid
+          baseColor={theme === 'dark' ? '#262c25' : '#cfd5cb'}
+          activeColor={theme === 'dark' ? '#53783d' : '#6d9454'}
+          shape="circle"
+          dotSize={2.4}
+          gap={26}
+          proximity={120}
+          strength={0.55}
+          bounce={0.42}
+          tension={0.22}
+          returnDuration={0.9}
+          shockRadius={240}
+          shockStrength={2.2}
+          swell={0.35}
+          stretch={0.2}
+          glow={theme === 'dark' ? 0.14 : 0.08}
+          fade={0.18}
+          opacity={theme === 'dark' ? 0.48 : 0.45}
+          intro={false}
+          dpr={1.5}
+        />
+      </div>
+
       <Navbar
         activeSection={activeSection}
         theme={theme}
         onToggleTheme={toggleTheme}
       />
 
-      <main>
+      <main className="relative z-10">
         <section
           id="inicio"
           className="px-5 pb-16 pt-24 sm:px-6 sm:pb-22 sm:pt-28"
@@ -209,26 +237,48 @@ export default function App() {
                 <div className="flex w-full max-w-[340px] flex-col items-center">
                   <FlipCard
                     front={
-                      <img
-                        src={PROFILE.avatarUrl}
-                        alt={PROFILE.avatarAlt}
-                        width={340}
-                        height={340}
-                        decoding="async"
-                        fetchPriority="high"
-                        className="h-full w-full object-cover object-top"
-                      />
+                      <div className="relative h-full w-full">
+                        <img
+                          src={PROFILE.avatarUrl}
+                          alt={PROFILE.avatarAlt}
+                          width={340}
+                          height={340}
+                          decoding="async"
+                          fetchPriority="high"
+                          className="h-full w-full object-cover object-top"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-left select-none">
+                          <span className="font-display block text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+                            Ulquiorra Cifer
+                          </span>
+                        </div>
+                      </div>
                     }
                     back={
-                      <img
-                        src={backAvatarSrc}
-                        alt={PROFILE.avatarBackAlt}
-                        width={340}
-                        height={340}
-                        decoding="async"
-                        onError={() => setBackAvatarSrc(PROFILE.avatarUrl)}
-                        className="h-full w-full object-cover object-top"
-                      />
+                      <div className="relative h-full w-full">
+                        <img
+                          src={backAvatarSrc}
+                          alt={PROFILE.avatarBackAlt}
+                          width={340}
+                          height={340}
+                          decoding="async"
+                          onError={() => setBackAvatarSrc(PROFILE.avatarUrl)}
+                          className="h-full w-full object-cover object-top"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-left select-none">
+                          <span className="font-display block text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+                            {PROFILE.name}
+                          </span>
+                        </div>
+                      </div>
                     }
                     axis="y"
                     flipOnClick
@@ -316,20 +366,23 @@ export default function App() {
                 className="grid grid-cols-1 gap-4 sm:grid-cols-3"
               >
                 {FOCUS_ITEMS.map((item) => (
-                  <BorderGlow
+                  <SpotlightCard
                     key={item.id}
-                    edgeSensitivity={22}
-                    glowColor={theme === 'dark' ? '97 38 48' : '99 46 32'}
-                    backgroundColor={theme === 'dark' ? '#151715' : '#ffffff'}
-                    borderRadius={16}
-                    glowRadius={26}
-                    glowIntensity={theme === 'dark' ? 0.9 : 0.65}
-                    coneSpread={25}
-                    fillOpacity={theme === 'dark' ? 0.24 : 0.14}
-                    colors={
-                      theme === 'dark'
-                        ? ['#639644', '#8cc268', '#3f6b29']
-                        : ['#47782c', '#6ca34b', '#2f541c']
+                    theme={theme}
+                    restingBorder={false}
+                    spotlightColor={theme === 'dark' ? '#639644' : '#47782c'}
+                    intensity={theme === 'dark' ? 0.08 : 0.05}
+                    borderGlow={theme === 'dark' ? 0.8 : 0.55}
+                    spotlightSize={230}
+                    softness={0.76}
+                    proximity={65}
+                    smoothing={0.28}
+                    flare={false}
+                    grain={0}
+                    style={
+                      {
+                        '--spotlight-card-surface': 'var(--surface)',
+                      } as CSSProperties
                     }
                     className="h-full"
                   >
@@ -353,7 +406,7 @@ export default function App() {
                         {item.value}
                       </p>
                     </div>
-                  </BorderGlow>
+                  </SpotlightCard>
                 ))}
               </AnimatedContent>
             </div>
@@ -402,12 +455,12 @@ export default function App() {
           </AnimatedContent>
 
           <AnimatedContent distance={20} duration={0.48} delay={0.04}>
-            <TechGrid />
+            <TechGrid theme={theme} />
           </AnimatedContent>
         </section>
 
         <div className="border-t border-[var(--border)]">
-          <ContactSection />
+          <ContactSection theme={theme} />
 
           <footer className="border-t border-[var(--border)] bg-[var(--surface)]/85 px-5 py-8 backdrop-blur-md sm:px-6">
             <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-xs text-[var(--subtle)] sm:flex-row">
