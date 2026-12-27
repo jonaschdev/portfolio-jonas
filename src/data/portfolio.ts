@@ -150,10 +150,10 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Sistema de Caixa em Java',
     subtitle: 'Em breve',
     summary:
-      'Projeto em desenvolvimento de um sistema de caixa (PDV) em Java com persistência em SQL para registro de vendas, controle de estoque e fechamento diário. Em breve disponível por aqui e no GitHub.',
+      'Projeto em desenvolvimento de um sistema de caixa (PDV) em Java com persistência em SQL para registro de vendas, controle de estoque e fechamento diário.',
     stack: ['Java', 'SQL'],
     type: 'upcoming',
-    repoUrl: 'https://github.com/jonaschdev',
+    repoUrl: 'https://github.com/jonaschdev/sistema-de-caixa-PDV',
   },
 ];
 

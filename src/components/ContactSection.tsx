@@ -1058,7 +1058,7 @@ export function ContactSection({theme}: {theme: ThemeMode}) {
                 </div>
               ) : (
                 <p className="mt-4 border-t border-[var(--border)] pt-3.5 text-sm leading-relaxed text-[var(--muted)]">
-                  Disponível para trocar uma ideia sobre projetos e oportunidades.
+                  Disponível para conversar sobre ideias de novos projetos e oportunidades.
                 </p>
               )}
             </div>

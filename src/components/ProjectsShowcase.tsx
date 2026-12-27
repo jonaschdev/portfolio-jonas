@@ -210,9 +210,21 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
                             Expandir projeto
                           </button>
                         ) : (
-                          <span className="inline-flex min-h-10 items-center text-sm font-medium tracking-wide text-[var(--accent)]">
-                            Em breve
-                          </span>
+                          <div className="flex flex-col items-center gap-3">
+                            <a
+                              href={item.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-medium text-[var(--fg)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] active:scale-[0.98]"
+                            >
+                              <GitHubIcon className="h-4 w-4" />
+                              <span>Ver no GitHub</span>
+                              <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--muted)]" />
+                            </a>
+                            <span className="text-xs font-medium tracking-wide text-[var(--accent)]">
+                              Em desenvolvimento
+                            </span>
+                          </div>
                         )}
                       </div>
                     </div>
