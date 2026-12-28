@@ -1,5 +1,5 @@
 import {useEffect, useRef, useState} from 'react';
-import {NAV_LINKS, PROFILE, type ThemeMode} from '../data/portfolio';
+import {NAV_LINKS, PROFILE, SITE_CONTENT, type ThemeMode} from '../data/portfolio';
 import {CloseIcon, CodeSlashIcon, MenuIcon, MoonIcon, SunIcon} from './Icons';
 
 interface NavbarProps {
@@ -139,7 +139,7 @@ export function Navbar({activeSection, theme, onToggleTheme}: NavbarProps) {
           </a>
 
           <nav
-            aria-label="Navegação principal"
+            aria-label={SITE_CONTENT.navbar.mainNavAria}
             className="hidden h-full items-center gap-6 md:flex"
           >
             {NAV_LINKS.map((link) => {
@@ -173,9 +173,15 @@ export function Navbar({activeSection, theme, onToggleTheme}: NavbarProps) {
               onClick={onToggleTheme}
               tabIndex={isExpanded ? 0 : -1}
               aria-label={
-                theme === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'
+                theme === 'dark'
+                  ? SITE_CONTENT.navbar.activateLight
+                  : SITE_CONTENT.navbar.activateDark
               }
-              title={theme === 'dark' ? 'Modo claro' : 'Modo escuro'}
+              title={
+                theme === 'dark'
+                  ? SITE_CONTENT.navbar.lightTitle
+                  : SITE_CONTENT.navbar.darkTitle
+              }
               className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-alt)]/70 text-[var(--muted)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:text-[var(--fg)]"
             >
               {theme === 'dark' ? (
@@ -190,7 +196,11 @@ export function Navbar({activeSection, theme, onToggleTheme}: NavbarProps) {
               onClick={() => setMenuOpen((prev) => !prev)}
               tabIndex={isExpanded ? 0 : -1}
               aria-expanded={menuOpen}
-              aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+              aria-label={
+                menuOpen
+                  ? SITE_CONTENT.navbar.closeMenu
+                  : SITE_CONTENT.navbar.openMenu
+              }
               className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-alt)]/70 text-[var(--muted)] transition-colors duration-150 hover:text-[var(--fg)] md:hidden"
             >
               {menuOpen ? (
@@ -214,7 +224,7 @@ export function Navbar({activeSection, theme, onToggleTheme}: NavbarProps) {
 
         {menuOpen && isExpanded && (
           <nav
-            aria-label="Navegação mobile"
+            aria-label={SITE_CONTENT.navbar.mobileNavAria}
             className="pointer-events-auto mt-2 w-full rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 p-2 shadow-lg backdrop-blur-md md:hidden"
           >
             <div className="flex flex-col gap-1">

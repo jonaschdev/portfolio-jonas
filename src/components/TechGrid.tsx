@@ -1,6 +1,9 @@
 import {motion, useReducedMotion} from 'motion/react';
 import {useMemo, useState} from 'react';
 import {
+  SITE_CONTENT,
+  TECH_CATEGORY_LABELS,
+  TECH_FILTERS,
   TECHNOLOGIES,
   type TechCategory,
   type TechId,
@@ -10,19 +13,6 @@ import {TechIcon} from './Icons';
 import {SpotlightCard} from './SpotlightCard';
 
 type FilterValue = 'all' | TechCategory;
-
-const FILTER_OPTIONS: {id: FilterValue; label: string}[] = [
-  {id: 'all', label: 'Todas'},
-  {id: 'frontend', label: 'Front-end'},
-  {id: 'backend', label: 'Back-end & Dados'},
-  {id: 'tools', label: 'Ferramentas'},
-];
-
-const CATEGORY_LABELS: Record<TechCategory, string> = {
-  frontend: 'Front-end',
-  backend: 'Back-end & Dados',
-  tools: 'Ferramentas',
-};
 
 function getGridColumnsClass(count: number): string {
   if (count <= 2) return 'grid-cols-2';
@@ -57,10 +47,10 @@ export function TechGrid({theme}: {theme: ThemeMode}) {
       <div className="flex items-center">
         <div
           role="tablist"
-          aria-label="Filtrar tecnologias por categoria"
+          aria-label={SITE_CONTENT.tech.filterAria}
           className="grid w-full grid-cols-2 gap-1 rounded-2xl bg-[var(--surface)]/85 p-1 backdrop-blur-sm sm:inline-flex sm:w-auto sm:flex-nowrap sm:rounded-full"
         >
-          {FILTER_OPTIONS.map((option) => {
+          {TECH_FILTERS.map((option) => {
             const isSelected = activeFilter === option.id;
             return (
               <button
@@ -86,8 +76,7 @@ export function TechGrid({theme}: {theme: ThemeMode}) {
         key={activeFilter}
         role="tabpanel"
         aria-label={`Tecnologias em ${
-          FILTER_OPTIONS.find((item) => item.id === activeFilter)?.label ??
-          'Todas'
+          TECH_FILTERS.find((item) => item.id === activeFilter)?.label ?? 'Todas'
         }`}
         initial={prefersReducedMotion ? false : {opacity: 0, y: 10}}
         animate={{opacity: 1, y: 0}}
@@ -139,25 +128,18 @@ export function TechGrid({theme}: {theme: ThemeMode}) {
                   }`}
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--fg)]/[0.06] ring-1 ring-[var(--fg)]/[0.06] transition-transform duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5 group-hover:scale-[1.05] sm:h-12 sm:w-12">
-                    <div className="relative h-5 w-5 sm:h-6 sm:w-6">
-                      <TechIcon
-                        id={tech.id}
-                        colored={false}
-                        className="h-full w-full text-[var(--muted)] opacity-90 transition-opacity duration-250 group-hover:opacity-0"
-                      />
-                      <TechIcon
-                        id={tech.id}
-                        colored
-                        className="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-250 group-hover:opacity-100"
-                      />
-                    </div>
+                    <TechIcon
+                      id={tech.id}
+                      colored
+                      className="h-5 w-5 sm:h-6 sm:w-6"
+                    />
                   </div>
 
                   <h3 className="font-display mt-3.5 truncate text-[15.5px] font-bold tracking-tight text-[var(--fg)] sm:mt-4 sm:text-lg">
                     {tech.name}
                   </h3>
                   <p className="mt-0.5 truncate text-xs text-[var(--muted)] sm:text-[13px]">
-                    {CATEGORY_LABELS[tech.category]}
+                    {TECH_CATEGORY_LABELS[tech.category]}
                   </p>
                 </motion.div>
 
@@ -182,7 +164,9 @@ export function TechGrid({theme}: {theme: ThemeMode}) {
                   <div className="min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <p className="text-[11px] font-semibold tracking-[0.1em] text-[var(--accent)] uppercase">
-                        {hasProjects ? 'Usado em' : 'Em estudo'}
+                        {hasProjects
+                          ? SITE_CONTENT.tech.usedInLabel
+                          : SITE_CONTENT.tech.studyingLabel}
                       </p>
                       <span
                         aria-hidden="true"
@@ -204,7 +188,7 @@ export function TechGrid({theme}: {theme: ThemeMode}) {
                       </ul>
                     ) : (
                       <p className="mt-2 text-xs leading-snug text-[var(--muted)] sm:mt-2.5 sm:text-[13px]">
-                        Estudando para futuros projetos.
+                        {SITE_CONTENT.tech.studyingCopy}
                       </p>
                     )}
                   </div>

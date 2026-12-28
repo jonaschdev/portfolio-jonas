@@ -16,7 +16,13 @@ import {ProjectsShowcase} from './components/ProjectsShowcase';
 import {SpotlightCard} from './components/SpotlightCard';
 import {TechGrid} from './components/TechGrid';
 import {TechText} from './components/TechText';
-import {PROFILE, type ThemeMode} from './data/portfolio';
+import {
+  FOCUS_ITEMS,
+  PROFILE,
+  SITE_CONTENT,
+  THEME_COLORS,
+  type ThemeMode,
+} from './data/portfolio';
 
 function getInitialTheme(): ThemeMode {
   try {
@@ -27,27 +33,6 @@ function getInitialTheme(): ThemeMode {
     return 'dark';
   }
 }
-
-const FOCUS_ITEMS = [
-  {
-    id: 'frontend',
-    label: 'Front-end',
-    value:
-      'Interfaces web e desktop com React, React Native, TypeScript e JavaScript.',
-  },
-  {
-    id: 'backend',
-    label: 'Back-end & dados',
-    value:
-      'Lógica de programação, estrutura de dados e estudo contínuo em Java, SQL e TS.',
-  },
-  {
-    id: 'availability',
-    label: 'Disponibilidade',
-    value:
-      'Aberto a estágios, oportunidades júnior e novos projetos.',
-  },
-] as const;
 
 export default function App() {
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
@@ -60,9 +45,10 @@ export default function App() {
     const root = document.documentElement;
     root.classList.toggle('dark', theme === 'dark');
 
+    const palette = THEME_COLORS[theme];
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', theme === 'dark' ? '#0c0c0e' : '#f4f6f3');
+      meta.setAttribute('content', palette.bg);
     }
 
     try {
@@ -133,8 +119,8 @@ export default function App() {
         className="pointer-events-none fixed inset-0 z-0"
       >
         <DotGrid
-          baseColor={theme === 'dark' ? '#2a2a30' : '#cfd5cb'}
-          activeColor={theme === 'dark' ? '#53783d' : '#6d9454'}
+          baseColor={THEME_COLORS[theme].dotBase}
+          activeColor={THEME_COLORS[theme].dotActive}
           shape="circle"
           dotSize={2.4}
           gap={26}
@@ -177,14 +163,14 @@ export default function App() {
 
             <div className="h-[104px] w-full sm:h-[136px] md:h-[168px] lg:h-[192px]">
               <TechText
-                text="JONAS CHAVES"
+                text={PROFILE.heroName}
                 fontFamily="'Syne', 'Manrope', sans-serif"
                 fontWeight={800}
                 fontSize={220}
                 letterSpacing={-0.02}
                 align="center"
-                color={theme === 'dark' ? '#f4f4f5' : '#141814'}
-                accentColor={theme === 'dark' ? '#639644' : '#47782c'}
+                color={THEME_COLORS[theme].fg}
+                accentColor={THEME_COLORS[theme].accent}
                 reveal="letter"
                 dashLength={4}
                 dashGap={2}
@@ -208,7 +194,7 @@ export default function App() {
                 className="flex flex-col text-left"
               >
                 <p className="text-[11px] font-semibold tracking-[0.18em] text-[var(--accent)] uppercase">
-                  Sobre mim
+                  {PROFILE.aboutEyebrow}
                 </p>
 
                 <h2 className="mt-4 max-w-[30ch] font-display text-[1.4rem] leading-[1.3] font-bold tracking-[-0.025em] text-[var(--fg)] sm:text-[1.65rem] [text-wrap:balance]">
@@ -237,7 +223,7 @@ export default function App() {
                 <div className="flex w-full max-w-[340px] flex-col items-center">
                   <FlipCard
                     front={
-                      <div className="relative h-full w-full">
+                      <figure className="photo-face">
                         <img
                           src={PROFILE.avatarUrl}
                           alt={PROFILE.avatarAlt}
@@ -251,15 +237,15 @@ export default function App() {
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
                         />
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-left select-none">
-                          <span className="font-display block text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-                            Ulquiorra Cifer
+                        <figcaption className="photo-caption">
+                          <span className="photo-name">
+                            {PROFILE.avatarFrontLabel}
                           </span>
-                        </div>
-                      </div>
+                        </figcaption>
+                      </figure>
                     }
                     back={
-                      <div className="relative h-full w-full">
+                      <figure className="photo-face">
                         <img
                           src={backAvatarSrc}
                           alt={PROFILE.avatarBackAlt}
@@ -273,12 +259,12 @@ export default function App() {
                           aria-hidden="true"
                           className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
                         />
-                        <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 text-left select-none">
-                          <span className="font-display block text-[1.4rem] leading-tight font-bold tracking-[-0.02em] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
-                            {PROFILE.name}
+                        <figcaption className="photo-caption">
+                          <span className="photo-name">
+                            {PROFILE.avatarBackLabel}
                           </span>
-                        </div>
-                      </div>
+                        </figcaption>
+                      </figure>
                     }
                     axis="y"
                     flipOnClick
@@ -295,30 +281,24 @@ export default function App() {
                     height={340}
                     square
                     radius={16}
-                    background={theme === 'dark' ? '#141416' : '#ffffff'}
-                    color={theme === 'dark' ? '#f4f4f5' : '#141814'}
+                    background={THEME_COLORS[theme].cardBg}
+                    color={THEME_COLORS[theme].fg}
                     shadow
                     shadowColor="#000000"
                     shadowOpacity={theme === 'dark' ? 0.42 : 0.16}
-                    ariaLabel="Foto de perfil de Jonas Chaves — clique ou arraste para ver a segunda foto"
+                    ariaLabel={PROFILE.avatarAriaLabel}
                   />
 
                   <div className="mt-5 w-full space-y-2.5">
                     <a
                       href="#contato"
-                      className="group relative inline-flex min-h-11 w-full items-center justify-center overflow-hidden whitespace-nowrap rounded-full bg-[var(--accent)] px-7 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[var(--accent-hover)]"
+                      className="btn-primary min-h-11 w-full px-7 font-semibold"
                     >
-                      <span className="inline-flex items-center gap-2 transition-[translate] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-x-3">
-                        <span
-                          aria-hidden="true"
-                          className="h-1.5 w-1.5 rounded-full bg-white/85 transition-opacity duration-200 ease-out group-hover:opacity-0"
-                        />
-                        <span>Fale comigo</span>
+                      <span className="btn-primary-label">
+                        
+                        <span>{SITE_CONTENT.hero.contactCta}</span>
                       </span>
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-4 inline-flex translate-x-2 items-center opacity-0 transition-[translate,opacity] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-0 group-hover:opacity-100"
-                      >
+                      <span aria-hidden="true" className="btn-primary-arrow right-4">
                         <ArrowUpRightIcon className="h-4 w-4" />
                       </span>
                     </a>
@@ -328,19 +308,19 @@ export default function App() {
                         href={PROFILE.linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                        className="btn-outline min-h-11 py-2.5"
                       >
                         <LinkedInIcon className="h-4 w-4" />
-                        <span>LinkedIn</span>
+                        <span>{SITE_CONTENT.hero.linkedinLabel}</span>
                       </a>
                       <a
                         href={PROFILE.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--fg)] transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]"
+                        className="btn-outline min-h-11 py-2.5"
                       >
                         <GitHubIcon className="h-4 w-4" />
-                        <span>GitHub</span>
+                        <span>{SITE_CONTENT.hero.githubLabel}</span>
                       </a>
                     </div>
                   </div>
@@ -351,7 +331,7 @@ export default function App() {
                     className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors duration-150 hover:text-[var(--fg)] hover:decoration-[var(--accent)]"
                   >
                     <DownloadIcon className="h-3.5 w-3.5" />
-                    <span>Baixar currículo (PDF)</span>
+                    <span>{SITE_CONTENT.hero.resumeCta}</span>
                   </a>
                 </div>
               </AnimatedContent>
@@ -370,7 +350,7 @@ export default function App() {
                     key={item.id}
                     theme={theme}
                     restingBorder={false}
-                    spotlightColor={theme === 'dark' ? '#639644' : '#47782c'}
+                    spotlightColor={THEME_COLORS[theme].accent}
                     intensity={theme === 'dark' ? 0.08 : 0.05}
                     borderGlow={theme === 'dark' ? 0.8 : 0.55}
                     spotlightSize={230}
@@ -413,22 +393,15 @@ export default function App() {
           </div>
         </section>
 
-        <section
-          id="projetos"
-          className="mx-auto max-w-5xl scroll-mt-20 border-t border-[var(--border)] px-5 py-16 sm:px-6 sm:py-22"
-        >
+        <section id="projetos" className="site-section">
           <AnimatedContent
             distance={16}
             duration={0.42}
             stagger={0.05}
             className="mb-10"
           >
-            <p className="text-xs font-medium tracking-[0.14em] text-[var(--subtle)] uppercase">
-              Projetos
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">
-              Meus projetos
-            </h2>
+            <p className="section-eyebrow">{SITE_CONTENT.projects.eyebrow}</p>
+            <h2 className="section-title">{SITE_CONTENT.projects.heading}</h2>
           </AnimatedContent>
 
           <AnimatedContent distance={20} duration={0.48} delay={0.04}>
@@ -436,22 +409,15 @@ export default function App() {
           </AnimatedContent>
         </section>
 
-        <section
-          id="conhecimentos"
-          className="mx-auto max-w-5xl scroll-mt-20 border-t border-[var(--border)] px-5 py-16 sm:px-6 sm:py-22"
-        >
+        <section id="conhecimentos" className="site-section">
           <AnimatedContent
             distance={16}
             duration={0.42}
             stagger={0.05}
             className="mb-10"
           >
-            <p className="text-xs font-medium tracking-[0.14em] text-[var(--subtle)] uppercase">
-              Conhecimentos
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--fg)] sm:text-3xl">
-              Tecnologias &amp; ferramentas
-            </h2>
+            <p className="section-eyebrow">{SITE_CONTENT.tech.eyebrow}</p>
+            <h2 className="section-title">{SITE_CONTENT.tech.heading}</h2>
           </AnimatedContent>
 
           <AnimatedContent distance={20} duration={0.48} delay={0.04}>
@@ -464,44 +430,44 @@ export default function App() {
 
           <footer className="border-t border-[var(--border)] bg-[var(--surface)]/85 px-5 py-8 backdrop-blur-md sm:px-6">
             <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 text-xs text-[var(--subtle)] sm:flex-row">
-                <p>
-                  <span className="font-display font-semibold text-[var(--fg)]">
-                    {PROFILE.brand}
-                  </span>{' '}
-                  — © 2026
-                </p>
+              <p>
+                <span className="font-display font-semibold text-[var(--fg)]">
+                  {PROFILE.brand}
+                </span>{' '}
+                — © {SITE_CONTENT.footer.year}
+              </p>
 
-                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors duration-150 hover:text-[var(--fg)]"
-                  >
-                    GitHub
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors duration-150 hover:text-[var(--fg)]"
-                  >
-                    LinkedIn
-                  </a>
-                  <a
-                    href={PROFILE.resumeUrl}
-                    download={PROFILE.resumeFilename}
-                    className="transition-colors duration-150 hover:text-[var(--fg)]"
-                  >
-                    Currículo
-                  </a>
-                  <a
-                    href="#inicio"
-                    className="transition-colors duration-150 hover:text-[var(--accent)]"
-                  >
-                    Voltar ao topo ↑
-                  </a>
-                </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+                <a
+                  href={PROFILE.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-150 hover:text-[var(--fg)]"
+                >
+                  {SITE_CONTENT.footer.githubLabel}
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors duration-150 hover:text-[var(--fg)]"
+                >
+                  {SITE_CONTENT.footer.linkedinLabel}
+                </a>
+                <a
+                  href={PROFILE.resumeUrl}
+                  download={PROFILE.resumeFilename}
+                  className="transition-colors duration-150 hover:text-[var(--fg)]"
+                >
+                  {SITE_CONTENT.footer.resumeLabel}
+                </a>
+                <a
+                  href="#inicio"
+                  className="transition-colors duration-150 hover:text-[var(--accent)]"
+                >
+                  {SITE_CONTENT.footer.backToTop}
+                </a>
+              </div>
             </div>
           </footer>
         </div>

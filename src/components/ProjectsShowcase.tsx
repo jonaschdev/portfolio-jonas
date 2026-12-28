@@ -1,5 +1,5 @@
 import {type CSSProperties, useEffect, useRef, useState} from 'react';
-import {PROJECTS, type ThemeMode} from '../data/portfolio';
+import {PROJECTS, SITE_CONTENT, type ThemeMode} from '../data/portfolio';
 import {
   ArrowUpRightIcon,
   ChevronLeftIcon,
@@ -166,11 +166,15 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
                         {!itemHasScreenshots && (
                           <div className="mb-3.5 inline-flex items-center gap-2 font-mono text-xs text-[var(--muted)]">
                             <span className="text-[var(--accent)]">&lt;/&gt;</span>
-                            <span>CashRegister.java</span>
-                            <span aria-hidden="true" className="text-[var(--subtle)]">
-                              ·
-                            </span>
-                            <span>SQL</span>
+                            {item.previewLabel && (
+                              <>
+                                <span>{item.previewLabel}</span>
+                                <span aria-hidden="true" className="divider-dot">
+                                  ·
+                                </span>
+                              </>
+                            )}
+                            <span>{item.stack?.[item.stack.length - 1] ?? 'Code'}</span>
                           </div>
                         )}
 
@@ -205,9 +209,9 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
                             type="button"
                             onClick={handleToggleExpand}
                             aria-expanded={isExpanded}
-                            className="inline-flex min-h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+                            className="btn-primary font-semibold"
                           >
-                            Expandir projeto
+                            {SITE_CONTENT.projects.expandCta}
                           </button>
                         ) : (
                           <div className="flex flex-col items-center gap-3">
@@ -215,14 +219,14 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
                               href={item.repoUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-5 py-2 text-sm font-medium text-[var(--fg)] transition-[background-color,border-color,transform] duration-150 hover:border-[var(--accent)] hover:bg-[var(--surface-hover)] active:scale-[0.98]"
+                              className="btn-outline"
                             >
                               <GitHubIcon className="h-4 w-4" />
-                              <span>Ver no GitHub</span>
+                              <span>{SITE_CONTENT.projects.upcomingRepoCta}</span>
                               <ArrowUpRightIcon className="h-3.5 w-3.5 text-[var(--muted)]" />
                             </a>
                             <span className="text-xs font-medium tracking-wide text-[var(--accent)]">
-                              Em desenvolvimento
+                              {SITE_CONTENT.projects.upcomingStatus}
                             </span>
                           </div>
                         )}
@@ -236,7 +240,7 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
               <button
                 type="button"
                 onClick={() => goTo(currentIndex - 1)}
-                aria-label="Projeto anterior"
+                aria-label={SITE_CONTENT.projects.prevAria}
                 className={`absolute left-1 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center transition-[transform,color,opacity] duration-150 hover:scale-110 sm:left-4 sm:h-12 sm:w-12 ${
                   hasScreenshots
                     ? 'text-white/80 hover:text-white'
@@ -249,7 +253,7 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
               <button
                 type="button"
                 onClick={() => goTo(currentIndex + 1)}
-                aria-label="Próximo projeto"
+                aria-label={SITE_CONTENT.projects.nextAria}
                 className={`absolute right-1 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center transition-[transform,color,opacity] duration-150 hover:scale-110 sm:right-4 sm:h-12 sm:w-12 ${
                   hasScreenshots
                     ? 'text-white/80 hover:text-white'
@@ -335,7 +339,7 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
               {project.highlights && project.highlights.length > 0 && (
                 <div className="mt-5 border-t border-[var(--border)] pt-5">
                   <h4 className="text-sm font-medium text-[var(--fg)]">
-                    Recursos principais
+                    {SITE_CONTENT.projects.highlightsTitle}
                   </h4>
                   <ul className="mt-3 space-y-2 text-sm text-[var(--muted)]">
                     {project.highlights.map((item) => (
@@ -351,7 +355,7 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5">
+              <footer className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-5">
                 {project.stack && project.stack.length > 0 ? (
                   <p className="text-xs font-medium text-[var(--subtle)]">
                     {project.stack.join(' · ')}
@@ -364,22 +368,22 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
                   <button
                     type="button"
                     onClick={handleToggleExpand}
-                    className="inline-flex min-h-10 cursor-pointer items-center justify-center whitespace-nowrap rounded-full border border-[var(--border-strong)] bg-[var(--surface-alt)] px-5 py-2 text-sm font-medium text-[var(--fg)] transition-[background-color,transform] duration-150 hover:bg-[var(--surface-hover)] active:scale-[0.98]"
+                    className="btn-soft px-5"
                   >
-                    Ocultar
+                    {SITE_CONTENT.projects.collapseCta}
                   </button>
                   <a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full bg-[var(--accent)] px-5 py-2 text-sm font-medium text-white transition-[background-color,transform] duration-150 hover:bg-[var(--accent-hover)] active:scale-[0.98]"
+                    className="btn-primary gap-2 px-5 py-2"
                   >
                     <GitHubIcon className="h-4 w-4" />
-                    <span>Ver GitHub</span>
+                    <span>{SITE_CONTENT.projects.repoCta}</span>
                     <ArrowUpRightIcon className="h-3.5 w-3.5" />
                   </a>
                 </div>
-              </div>
+              </footer>
             </div>
           </div>
         </div>
@@ -388,7 +392,7 @@ export function ProjectsShowcase({theme}: ProjectsShowcaseProps) {
       {/* Indicadores sempre fora e abaixo do card */}
       <div
         role="tablist"
-        aria-label="Selecionar projeto"
+        aria-label={SITE_CONTENT.projects.tablistAria}
         className="mt-4 flex items-center justify-center gap-2"
       >
         {PROJECTS.map((item, idx) => {
