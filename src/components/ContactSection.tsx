@@ -1069,7 +1069,7 @@ export function ContactSection({theme}: {theme: ThemeMode}) {
               href={`https://discord.com/users/${PROFILE.discord.userId}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-[var(--fg)]/[0.08] px-5 py-2 text-sm font-semibold text-[var(--fg)] transition-colors duration-150 hover:bg-[#5865F2] hover:text-white"
+              className="inline-flex min-h-10 flex-1 items-center justify-center rounded-full bg-[var(--fg)]/[0.08] px-5 py-2 text-sm font-semibold text-[var(--fg)] transition-colors duration-450 hover:bg-[#5865F2] hover:text-white"
             >
               Chamar no Discord
             </a>

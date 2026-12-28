@@ -78,19 +78,19 @@ export const TECHNOLOGIES: TechItem[] = [
     id: 'javascript',
     name: 'JavaScript',
     category: 'frontend',
-    usedIn: ['Pomo-chan', 'Este portfólio'],
+    usedIn: ['Pomo-chan', 'Este portfólio', 'Sistema de caixa (PDV)'],
   },
   {
     id: 'typescript',
     name: 'TypeScript',
     category: 'frontend',
-    usedIn: ['Este portfólio'],
+    usedIn: ['Este portfólio', 'Sistema de caixa (PDV)'],
   },
   {
     id: 'react',
     name: 'React',
     category: 'frontend',
-    usedIn: ['Pomo-chan'],
+    usedIn: ['Pomo-chan', 'Sistema de caixa (PDV)'],
   },
   {
     id: 'python',
@@ -113,13 +113,13 @@ export const TECHNOLOGIES: TechItem[] = [
     id: 'git',
     name: 'Git',
     category: 'tools',
-    usedIn: ['Pomo-chan', 'Este portfólio'],
+    usedIn: ['Pomo-chan', 'Este portfólio', 'Sistema de caixa (PDV)'],
   },
   {
     id: 'github',
     name: 'GitHub',
     category: 'tools',
-    usedIn: ['Pomo-chan', 'Este portfólio'],
+    usedIn: ['Pomo-chan', 'Este portfólio', 'Sistema de caixa (PDV)'],
   },
 ];
 

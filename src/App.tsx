@@ -33,19 +33,19 @@ const FOCUS_ITEMS = [
     id: 'frontend',
     label: 'Front-end',
     value:
-      'Interfaces web e desktop com React, React Native, Electron, TypeScript e JavaScript.',
+      'Interfaces web e desktop com React, React Native, TypeScript e JavaScript.',
   },
   {
     id: 'backend',
     label: 'Back-end & dados',
     value:
-      'Lógica de programação, estrutura de dados e estudo contínuo em Java e SQL.',
+      'Lógica de programação, estrutura de dados e estudo contínuo em Java, SQL e TS.',
   },
   {
     id: 'availability',
     label: 'Disponibilidade',
     value:
-      'Aberto a estágios, oportunidades júnior e novos projetos de desenvolvimento.',
+      'Aberto a estágios, oportunidades júnior e novos projetos.',
   },
 ] as const;
 
