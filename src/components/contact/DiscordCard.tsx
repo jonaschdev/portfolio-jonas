@@ -59,7 +59,7 @@ function ActivityRow({item}: {item: ActivityDisplay}) {
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-11 w-11 rounded-lg border border-[var(--border)] object-cover"
+            className="h-11 w-11 rounded-lg object-cover"
           />
           {item.smallImageUrl && !smallFailed && (
             <img
@@ -101,7 +101,7 @@ function ActivityRow({item}: {item: ActivityDisplay}) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Ouvir ${item.label} no Spotify`}
-        className="group flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/80 p-2.5 transition-colors duration-150 hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]/80"
+        className="group flex items-center gap-3 rounded-xl bg-[var(--surface-alt)]/80 p-2.5 transition-colors duration-150 hover:bg-[var(--surface-hover)]/80"
       >
         {content}
       </a>
@@ -109,7 +109,7 @@ function ActivityRow({item}: {item: ActivityDisplay}) {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-alt)]/80 p-2.5">
+    <div className="flex items-center gap-3 rounded-xl bg-[var(--surface-alt)]/80 p-2.5">
       {content}
     </div>
   );

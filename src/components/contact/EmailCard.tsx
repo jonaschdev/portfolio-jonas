@@ -10,6 +10,7 @@ import {
   DownloadIcon,
 } from '../Icons';
 import {SpotlightCard} from '../SpotlightCard';
+import {EmailTechBackdrop} from './EmailTechBackdrop';
 
 type EmailCardView = 'default' | 'compose' | 'ready';
 
@@ -48,7 +49,7 @@ export function EmailCard({theme}: {theme: ThemeMode}) {
 
   const cardTransition = prefersReducedMotion
     ? {duration: 0}
-    : {duration: 0.22, ease: [0.22, 1, 0.36, 1] as const};
+    : {duration: 0.36, ease: [0.22, 1, 0.36, 1] as const};
 
   const handleCopyEmail = async () => {
     const ok = await copyText(PROFILE.email);
@@ -63,7 +64,7 @@ export function EmailCard({theme}: {theme: ThemeMode}) {
     setView('compose');
     window.setTimeout(() => {
       nameInputRef.current?.focus({preventScroll: true});
-    }, 240);
+    }, 380);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -143,9 +144,9 @@ export function EmailCard({theme}: {theme: ThemeMode}) {
                   : {opacity: 0, y: -8, scale: 0.985}
               }
               transition={cardTransition}
-              className="flex h-full flex-col justify-between"
+              className="flex h-full flex-col"
             >
-              <div>
+              <div className="relative z-10">
                 <p className="card-eyebrow">{copy.eyebrow}</p>
                 <a
                   href={`mailto:${PROFILE.email}`}
@@ -189,7 +190,11 @@ export function EmailCard({theme}: {theme: ThemeMode}) {
                 </div>
               </div>
 
-              <footer className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--border)] pt-5 text-sm text-[var(--muted)]">
+              <div className="relative -mx-6 mt-2 min-h-[152px] flex-1 overflow-hidden sm:-mx-7 sm:min-h-[168px]">
+                <EmailTechBackdrop />
+              </div>
+
+              <footer className="relative z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--border)] pt-5 text-sm text-[var(--muted)]">
                 <a
                   href={PROFILE.resumeUrl}
                   download={PROFILE.resumeFilename}
