@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #f4f6f3;
+  --bg: #f0f0f0;
   --surface: #ffffff;
   --surface-alt: #ecefe9;
   --surface-hover: #e4e9e0;
