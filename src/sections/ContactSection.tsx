@@ -1,5 +1,5 @@
+import {AnimatedContent} from '../components/AnimatedContent';
 import {SITE_CONTENT, type ThemeMode} from '../data/portfolio';
-import {AnimatedContent} from './AnimatedContent';
 import {DiscordCard} from './contact/DiscordCard';
 import {EmailCard} from './contact/EmailCard';
 

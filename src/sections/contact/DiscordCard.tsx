@@ -1,4 +1,6 @@
 import {type CSSProperties, useEffect, useState} from 'react';
+import {ArrowUpRightIcon, CheckIcon, CopyIcon} from '../../components/Icons';
+import {SpotlightCard} from '../../components/SpotlightCard';
 import {PROFILE, SITE_CONTENT, type ThemeMode} from '../../data/portfolio';
 import {
   type ActivityDisplay,
@@ -10,8 +12,6 @@ import {
   STATUS_META,
 } from '../../services/discord';
 import {copyText} from '../../utils/clipboard';
-import {ArrowUpRightIcon, CheckIcon, CopyIcon} from '../Icons';
-import {SpotlightCard} from '../SpotlightCard';
 
 function DiscordStatusBadge({status}: {status: DiscordStatus}) {
   return (

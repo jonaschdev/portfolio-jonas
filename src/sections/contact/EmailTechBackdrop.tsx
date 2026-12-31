@@ -1,7 +1,7 @@
 import {useMemo} from 'react';
+import {TechIcon} from '../../components/Icons';
+import {type LogoItem, LogoLoop} from '../../components/LogoLoop';
 import {TECHNOLOGIES, type TechItem} from '../../data/portfolio';
-import {TechIcon} from '../Icons';
-import {type LogoItem, LogoLoop} from '../LogoLoop';
 
 function rotateTechs(items: TechItem[], shift: number): TechItem[] {
   const count = items.length;

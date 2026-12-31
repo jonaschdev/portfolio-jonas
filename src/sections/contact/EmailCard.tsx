@@ -1,15 +1,15 @@
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {type CSSProperties, type FormEvent, useRef, useState} from 'react';
-import {PROFILE, SITE_CONTENT, type ThemeMode} from '../../data/portfolio';
-import {copyText} from '../../utils/clipboard';
 import {
   ArrowUpRightIcon,
   CheckIcon,
   ChevronLeftIcon,
   CopyIcon,
   DownloadIcon,
-} from '../Icons';
-import {SpotlightCard} from '../SpotlightCard';
+} from '../../components/Icons';
+import {SpotlightCard} from '../../components/SpotlightCard';
+import {PROFILE, SITE_CONTENT, type ThemeMode} from '../../data/portfolio';
+import {copyText} from '../../utils/clipboard';
 import {EmailTechBackdrop} from './EmailTechBackdrop';
 
 type EmailCardView = 'default' | 'compose' | 'ready';
